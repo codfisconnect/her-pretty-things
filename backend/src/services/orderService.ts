@@ -2,7 +2,7 @@ import { Prisma } from '@prisma/client'
 import { getDatabase } from '../config/database.js'
 import { HttpError } from '../middleware/errorHandler.js'
 import { refundPayment } from './paymentService.js'
-import { notifyNewOrder, notifyOrderCancelled } from './notificationService.js'
+import { notifyOrderCancelled } from './notificationService.js'
 import { validateAndNormalizeShipping } from '../utils/addressValidation.js'
 import { lookupPincode } from './pincodeService.js'
 import { checkAddressConsistency } from '../utils/indiaLocations.js'
@@ -370,11 +370,7 @@ export async function createOrder(input: CreateOrderInput) {
     return order
   })
 
-  // Fire-and-forget notification (non-blocking, idempotent)
-  notifyNewOrder(createdOrder).catch((err) => {
-    console.error('Failed to notify new order:', err)
-  })
-
+  // Owner and customer notifications are sent only after successful payment.
   return createdOrder
 }
 

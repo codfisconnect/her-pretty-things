@@ -11,6 +11,7 @@ export type NotificationEventType =
   | 'ORDER_SHIPPED'
   | 'ORDER_DELIVERED'
   | 'DAMAGE_CLAIM'
+  | 'CUSTOMER_ORDER_CONFIRMATION'
 
 interface SendNotificationOptions {
   eventType: NotificationEventType
@@ -50,31 +51,41 @@ function getTransporter(): Transporter | null {
   return null
 }
 
+const DEFAULT_OWNER_EMAILS = [
+  'shop.herprettythings@gmail.com',
+  'sultananr@gmail.com',
+]
+
 export function getOwnerEmail(): string {
-  return (
+  const configured = (
     process.env.OWNER_NOTIFICATION_EMAIL ||
     process.env.ADMIN_EMAIL ||
-    'shop.herprettythings@gmail.com'
-  ).trim()
+    ''
+  )
+    .split(',')
+    .map((email) => email.trim())
+    .filter(Boolean)
+
+  return Array.from(new Set([...configured, ...DEFAULT_OWNER_EMAILS])).join(',')
 }
 
 export function getEmailFrom(): string {
-  return (
-    process.env.EMAIL_FROM ||
-    '"Her Pretty Things" <orders@herprettythings.com>'
-  ).trim()
+  const configured = process.env.EMAIL_FROM?.trim()
+  if (configured) return configured
+
+  const smtpUser = process.env.SMTP_USER?.trim()
+  if (smtpUser) return `"Her Pretty Things" <${smtpUser}>`
+
+  return '"Her Pretty Things" <orders@herprettythings.com>'
 }
 
-/**
- * Idempotent, failure-safe notification dispatcher.
- * Guaranteed never to throw or crash the caller (e.g. order creation / payment webhook).
- */
-export async function sendOwnerNotification(options: SendNotificationOptions): Promise<boolean> {
+async function sendNotificationToRecipient(
+  options: SendNotificationOptions,
+  recipient: string,
+): Promise<boolean> {
   const database = getDatabase()
-  const recipient = getOwnerEmail()
 
   try {
-    // 1. Idempotency check: see if this event was already processed
     const existing = await database.orderNotificationEvent.findUnique({
       where: { idempotencyKey: options.idempotencyKey },
     }).catch(() => null)
@@ -100,12 +111,11 @@ export async function sendOwnerNotification(options: SendNotificationOptions): P
         sendSuccess = true
       } catch (err: any) {
         errorMsg = err instanceof Error ? err.message : String(err)
-        console.error(`[NotificationService] SMTP delivery failed for ${options.subject}:`, errorMsg)
+        console.error(`[NotificationService] SMTP delivery failed for ${options.subject} to ${recipient}:`, errorMsg)
       }
     } else {
-      // In local development or when SMTP is not configured, format and log safely to console and record in DB
       console.log(`\n======================================================`)
-      console.log(`[OWNER NOTIFICATION EMAIL DISPATCHED]`)
+      console.log(`[NOTIFICATION EMAIL DISPATCHED]`)
       console.log(`To: ${recipient}`)
       console.log(`Subject: ${options.subject}`)
       console.log(`Event: ${options.eventType} | Order: ${options.orderId || 'N/A'}`)
@@ -113,10 +123,9 @@ export async function sendOwnerNotification(options: SendNotificationOptions): P
       console.log(`------------------------------------------------------`)
       console.log(options.textContent)
       console.log(`======================================================\n`)
-      sendSuccess = true // Recorded and delivered to local diagnostic log
+      sendSuccess = true
     }
 
-    // 2. Persist notification event to database for audit and idempotency
     await database.orderNotificationEvent.upsert({
       where: { idempotencyKey: options.idempotencyKey },
       update: {
@@ -142,10 +151,32 @@ export async function sendOwnerNotification(options: SendNotificationOptions): P
 
     return sendSuccess
   } catch (outerErr: any) {
-    // Non-blocking: email failures must NEVER disrupt the ecommerce flow
-    console.error('[NotificationService] Unexpected error in sendOwnerNotification:', outerErr)
+    console.error('[NotificationService] Unexpected notification error:', outerErr)
     return false
   }
+}
+
+/**
+ * Idempotent, failure-safe notification dispatcher for store-owner notifications.
+ */
+export async function sendOwnerNotification(options: SendNotificationOptions): Promise<boolean> {
+  return sendNotificationToRecipient(options, getOwnerEmail())
+}
+
+/**
+ * Customer confirmation sent after successful payment.
+ */
+export async function sendCustomerNotification(
+  options: SendNotificationOptions,
+  recipient: string,
+): Promise<boolean> {
+  const normalizedRecipient = recipient.trim()
+  if (!normalizedRecipient || !normalizedRecipient.includes('@')) {
+    console.warn('[NotificationService] Customer email is missing or invalid; skipping customer notification.')
+    return false
+  }
+
+  return sendNotificationToRecipient(options, normalizedRecipient)
 }
 
 // Reusable branded HTML template wrapper
@@ -334,7 +365,7 @@ Payment ID: ${paymentId}
 Timestamp: ${new Date().toLocaleString('en-IN')}
   `.trim()
 
-  return sendOwnerNotification({
+  const ownerNotification = sendOwnerNotification({
     eventType: 'PAYMENT_SUCCESS',
     orderId: order.id,
     idempotencyKey: `PAYMENT_SUCCESS_${order.id}_${paymentId}`,
@@ -343,6 +374,106 @@ Timestamp: ${new Date().toLocaleString('en-IN')}
     textContent: text,
     metadata: { orderId: order.id, paymentId, total },
   })
+
+  notifyCustomerOrderConfirmation(order, paymentId).catch((err) => {
+    console.error('[NotificationService] Failed to send customer order confirmation:', err)
+  })
+
+  return ownerNotification
+}
+
+// Customer order confirmation after successful payment.
+export async function notifyCustomerOrderConfirmation(
+  order: any,
+  paymentId: string,
+): Promise<boolean> {
+  const orderNum = order.orderNumber || order.id
+  const total = Number(order.totalAmount || 0)
+  const customerName = order.address?.fullName || order.customer?.name || 'Customer'
+  const customerEmail = order.address?.email || order.customer?.email || ''
+  const items = order.items || []
+
+  if (!customerEmail) {
+    console.warn(`[NotificationService] No customer email found for order #${orderNum}; confirmation skipped.`)
+    return false
+  }
+
+  const itemsHtml = items.map((item: any) => {
+    const details = item.isCustomizedScoop
+      ? `<div style="font-size:12px;color:#be185d;margin-top:4px;">Customized scoop · ${item.numberOfScoops || 1} scoops</div>`
+      : item.isByob
+        ? `<div style="font-size:12px;color:#be185d;margin-top:4px;">Build Your Own Box</div>`
+        : ''
+
+    return `
+      <tr>
+        <td><strong>${item.productName}</strong>${details}</td>
+        <td style="text-align:center;">${item.quantity}</td>
+        <td style="text-align:right;">₹${Number(item.unitPrice || 0).toLocaleString('en-IN')}</td>
+        <td style="text-align:right;"><strong>₹${Number(item.totalPrice || 0).toLocaleString('en-IN')}</strong></td>
+      </tr>
+    `
+  }).join('')
+
+  const html = wrapEmailTemplate(
+    `Order Confirmed — #${orderNum}`,
+    `Thank you, ${customerName} ✨`,
+    `
+      <div style="margin-bottom:20px;">
+        <span class="pill pill-success">Payment Status: PAID</span>
+      </div>
+
+      <p>Hi ${customerName},</p>
+      <p>Your payment has been received successfully and your order is confirmed. We’ll start preparing it shortly.</p>
+
+      <div class="card">
+        <div class="card-row"><span>Order Number:</span><strong>#${orderNum}</strong></div>
+        <div class="card-row"><span>Total Paid:</span><strong>₹${total.toLocaleString('en-IN')}</strong></div>
+        <div class="card-row"><span>Payment ID:</span><code>${paymentId}</code></div>
+        <div class="card-row"><span>Order Status:</span><strong>PROCESSING</strong></div>
+      </div>
+
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th style="text-align:center;">Qty</th>
+            <th style="text-align:right;">Price</th>
+            <th style="text-align:right;">Total</th>
+          </tr>
+        </thead>
+        <tbody>${itemsHtml}</tbody>
+      </table>
+
+      <div class="card">
+        <div class="card-row"><span>Shipping Address:</span><span>${order.address?.addressLine1 || ''}, ${order.address?.city || ''}, ${order.address?.state || ''} - ${order.address?.pincode || ''}</span></div>
+      </div>
+
+      <p style="margin-bottom:0;">Thank you for shopping with Her Pretty Things 💕</p>
+    `,
+  )
+
+  const text = `
+ORDER CONFIRMED — #${orderNum}
+Hi ${customerName},
+Your payment has been received successfully and your order is confirmed.
+Total Paid: ₹${total.toLocaleString('en-IN')}
+Payment ID: ${paymentId}
+Status: PROCESSING
+Items: ${items.map((item: any) => `${item.productName} x ${item.quantity}`).join('; ')}
+Shipping Address: ${order.address?.addressLine1 || ''}, ${order.address?.city || ''}, ${order.address?.state || ''} - ${order.address?.pincode || ''}
+Thank you for shopping with Her Pretty Things.
+  `.trim()
+
+  return sendCustomerNotification({
+    eventType: 'CUSTOMER_ORDER_CONFIRMATION',
+    orderId: order.id,
+    idempotencyKey: `CUSTOMER_ORDER_CONFIRMATION_${order.id}_${paymentId}`,
+    subject: `Order Confirmed — #${orderNum} | Her Pretty Things`,
+    htmlContent: html,
+    textContent: text,
+    metadata: { orderId: order.id, paymentId, total, customerEmail },
+  }, customerEmail)
 }
 
 // 3. Verified Payment Failure Notification
