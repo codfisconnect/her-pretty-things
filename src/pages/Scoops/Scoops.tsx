@@ -10,7 +10,7 @@ import type { ScoopConfiguration } from "./scoopTypes";
 function Scoops() {
   const [selectedScoops, setSelectedScoops] = useState<number | "">("");
   const [scoopImageUrl, setScoopImageUrl] = useState(
-    "/images/Scoop-Board.webp",
+    "/images/Scoop-Board.png",
   );
   const { addToCart } = useCart();
   const navigate = useNavigate();
