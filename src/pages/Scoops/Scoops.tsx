@@ -7,10 +7,12 @@ import ScoopCustomizer from "./ScoopCustomizer";
 import ScoopPriceSummary from "./ScoopPriceSummary";
 import type { ScoopConfiguration } from "./scoopTypes";
 
+const FALLBACK_SCOOP_IMAGE = "/images/Scoop-Board.png";
+
 function Scoops() {
   const [selectedScoops, setSelectedScoops] = useState<number | "">("");
   const [scoopImageUrl, setScoopImageUrl] = useState(
-    "/images/Scoop-Board.png",
+    FALLBACK_SCOOP_IMAGE,
   );
   const { addToCart } = useCart();
   const navigate = useNavigate();
@@ -75,6 +77,7 @@ function Scoops() {
               src={scoopImageUrl}
               alt="Pretty Things Scoop Board"
               className="scoop-board-image"
+              onError={() => setScoopImageUrl(FALLBACK_SCOOP_IMAGE)}
             />
           </div>
 
