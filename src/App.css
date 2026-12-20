@@ -5604,3 +5604,74 @@ body {
     transform: rotate(360deg);
   }
 }
+
+
+/* Admin sidebar refinements */
+.admin-sidebar nav {
+  margin-top: 30px;
+}
+
+.admin-sidebar nav a {
+  position: relative;
+  min-height: 42px;
+  box-sizing: border-box;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.admin-sidebar nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 999px;
+  background: #e88da0;
+}
+
+.admin-sidebar nav a.active {
+  background: #493b40;
+  color: #fff;
+  padding-left: 15px;
+}
+
+.admin-sidebar nav a:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.admin-sidebar nav a.admin-add-product-link {
+  margin-top: 4px;
+  border: 1px solid rgba(232, 141, 160, 0.34);
+  background: rgba(232, 141, 160, 0.10);
+  color: #f5d3da;
+}
+
+.admin-sidebar nav a.admin-add-product-link:hover,
+.admin-sidebar nav a.admin-add-product-link.active {
+  background: rgba(232, 141, 160, 0.18);
+  color: #fff;
+}
+
+.admin-sidebar nav a.admin-add-product-link::before {
+  display: none;
+}
+
+.admin-sidebar nav a.admin-add-product-link svg {
+  color: #f0a1b0;
+}
+
+@media (max-width: 650px) {
+  .admin-sidebar nav {
+    margin-top: 30px;
+    gap: 7px;
+  }
+
+  .admin-sidebar nav a {
+    min-height: 42px;
+  }
+
+  .admin-sidebar nav a.admin-add-product-link {
+    margin-top: 6px;
+  }
+}
