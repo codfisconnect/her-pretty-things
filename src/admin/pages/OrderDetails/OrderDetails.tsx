@@ -172,18 +172,62 @@ function OrderDetails() {
         </div>
 
         {order.items.map((item) => (
-          <div className="admin-item-detail" key={item.id} style={{ borderBottom: '1px solid #f1f5f9', paddingBottom: '16px', marginBottom: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: '16px', color: '#1e293b' }}>{item.productName}</h4>
-                <p style={{ margin: 0, fontSize: '14px', color: '#64748b' }}>
-                  Qty {item.quantity} · {money(item.totalPrice)} (Unit: {money(item.unitPrice)})
-                  {item.mrpAtPurchase && item.mrpAtPurchase > item.unitPrice && (
-                    <span style={{ marginLeft: '8px', color: '#be185d', fontSize: '12px' }}>
-                      MRP {money(item.mrpAtPurchase)} · {item.discountPercent}% OFF
-                    </span>
+          <div className="admin-item-detail" key={item.id}>
+            <div className="admin-product-order-row">
+              <div className="admin-product-thumb">
+                {item.productImage ? (
+                  <img src={item.productImage} alt={item.productName} />
+                ) : (
+                  <div className="admin-product-thumb-placeholder">No image</div>
+                )}
+              </div>
+
+              <div className="admin-product-order-main">
+                <div className="admin-product-order-title-row">
+                  <div>
+                    {item.productId ? (
+                      <Link className="admin-product-order-link" to={`/product/${encodeURIComponent(item.productId)}`}>
+                        {item.productName}
+                      </Link>
+                    ) : (
+                      <h4>{item.productName}</h4>
+                    )}
+                    <p className="admin-product-order-meta">
+                      Qty {item.quantity} · {money(item.totalPrice)} (Unit: {money(item.unitPrice)})
+                      {item.mrpAtPurchase && item.mrpAtPurchase > item.unitPrice && (
+                        <span className="admin-product-discount">
+                          MRP {money(item.mrpAtPurchase)} · {item.discountPercent}% OFF
+                        </span>
+                      )}
+                    </p>
+                  </div>
+
+                  {item.productId && (
+                    <Link className="admin-product-view-link" to={`/product/${encodeURIComponent(item.productId)}`}>
+                      View product
+                    </Link>
                   )}
-                </p>
+                </div>
+
+                <div className="admin-product-id-row">
+                  <span className="admin-product-id-label">Product ID</span>
+                  {item.productId ? (
+                    <>
+                      <code>{item.productId}</code>
+                      <button
+                        className="admin-copy-button compact"
+                        type="button"
+                        onClick={() => copyField(`product-id-${item.id}`, item.productId || '')}
+                        aria-label="Copy product ID"
+                      >
+                        {copiedField === `product-id-${item.id}` ? <Check size={13} /> : <Copy size={13} />}
+                        <span>{copiedField === `product-id-${item.id}` ? 'Copied' : 'Copy'}</span>
+                      </button>
+                    </>
+                  ) : (
+                    <span className="admin-product-id-empty">No linked product ID</span>
+                  )}
+                </div>
               </div>
             </div>
 
