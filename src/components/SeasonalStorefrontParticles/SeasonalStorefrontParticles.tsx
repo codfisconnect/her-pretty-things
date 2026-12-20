@@ -13,17 +13,17 @@ type SeasonalParticle = {
   blur: string
 }
 
-const symbols = ['✦', '✧', '·', '◦', '✦', '·']
+const symbols = ['✦', '✧', '✦', '·', '◦', '✧', '✦']
 
 function SeasonalStorefrontParticles() {
   const particles = useMemo<SeasonalParticle[]>(
     () =>
-      Array.from({ length: 28 }, (_, index) => ({
+      Array.from({ length: 42 }, (_, index) => ({
         left: `${(index * 37 + 11) % 100}%`,
-        delay: `-${((index * 1.83) % 18).toFixed(2)}s`,
-        duration: `${16 + (index % 7) * 1.9}s`,
-        size: `${(2 + (index % 5) * 0.75).toFixed(1)}px`,
-        opacity: (0.12 + (index % 5) * 0.035).toFixed(2),
+        delay: `-${((index * 1.47) % 15).toFixed(2)}s`,
+        duration: `${12 + (index % 7) * 1.45}s`,
+        size: `${(2.4 + (index % 6) * 0.85).toFixed(1)}px`,
+        opacity: (0.20 + (index % 6) * 0.035).toFixed(2),
         drift: `${((index * 17) % 40) - 20}px`,
         symbol: symbols[index % symbols.length],
         blur: index % 6 === 0 ? '0.4px' : '0px',
