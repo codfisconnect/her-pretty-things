@@ -122,27 +122,31 @@
 .admin-scoop-tile {
   width: 100%;
   max-width: 520px;
+  min-height: 118px;
   display: flex;
   align-items: stretch;
-  min-height: 136px;
 }
 
 .admin-scoop-product-image {
-  flex: 0 0 118px;
-  width: 118px;
-  min-height: 136px;
+  flex: 0 0 96px;
+  width: 96px;
+  min-height: 118px;
+  padding: 8px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   background: #faf7f6;
+  border-right: 1px solid #eee6e5;
 }
 
 .admin-scoop-product-image img {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  border-radius: 8px;
 }
 
 .admin-scoop-product-content {
@@ -151,47 +155,48 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 15px;
+  gap: 9px;
+  padding: 11px 12px;
 }
 
 .admin-scoop-product-content h3 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   color: #30292b;
-  font-size: 15px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.3;
 }
 
 .admin-scoop-manage-label {
-  color: #8a7f81;
-  font-size: 10px;
+  color: #9a8f90;
+  font-size: 9px;
 }
 
 .admin-scoop-pricing {
   display: grid;
-  gap: 7px;
+  gap: 5px;
 }
 
 .admin-scoop-pricing > div {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 7px 9px;
+  gap: 8px;
+  padding: 6px 8px;
   border: 1px solid #eee3e3;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #fcfaf9;
 }
 
 .admin-scoop-price-label {
   color: #8a7f81;
-  font-size: 10px;
-  line-height: 1.3;
+  font-size: 9px;
+  line-height: 1.2;
 }
 
 .admin-scoop-pricing strong {
   color: #30292b;
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 /* Product Card */
@@ -363,13 +368,14 @@
   }
 
   .admin-scoop-product-image {
-    flex-basis: 106px;
-    width: 106px;
-    min-height: 124px;
+    flex-basis: 92px;
+    width: 92px;
+    min-height: 116px;
+    padding: 7px;
   }
 
   .admin-scoop-product-content {
-    padding: 12px;
+    padding: 10px;
   }
 
   .admin-product-tile-image {
@@ -398,34 +404,35 @@
   }
 
   .admin-scoop-product-image {
-    flex-basis: 96px;
-    width: 96px;
-    min-height: 116px;
+    flex-basis: 82px;
+    width: 82px;
+    min-height: 108px;
+    padding: 6px;
   }
 
   .admin-scoop-product-content {
-    padding: 11px;
-    gap: 8px;
+    padding: 9px 10px;
+    gap: 7px;
   }
 
   .admin-scoop-product-content h3 {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .admin-scoop-pricing {
-    gap: 5px;
+    gap: 4px;
   }
 
   .admin-scoop-pricing > div {
-    padding: 6px 8px;
+    padding: 5px 7px;
   }
 
   .admin-scoop-price-label {
-    font-size: 9px;
+    font-size: 8.5px;
   }
 
   .admin-scoop-pricing strong {
-    font-size: 13px;
+    font-size: 12px;
   }
 
   .admin-product-tile-image {
