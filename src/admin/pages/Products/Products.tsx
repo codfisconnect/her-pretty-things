@@ -78,16 +78,9 @@ function Products() {
   return (
     <div className="admin-page products-admin-page">
       <div className="products-admin-header">
-        <div>
-          <span className="admin-eyebrow">
-            HER PRETTY THINGS
-          </span>
-
+        <div className="products-admin-heading-copy">
           <h1>Products</h1>
-
-          <p>
-            Manage your store collection.
-          </p>
+          <p>Manage your store collection.</p>
         </div>
 
         <Link
@@ -158,16 +151,20 @@ function Products() {
                       to="/admin/scoop-management"
                       className="admin-product-tile admin-scoop-tile"
                     >
-                      <div className="admin-product-tile-image admin-scoop-tile-image">
+                      <div className="admin-scoop-product-image">
                         <img
                           src={scoopConfig.imageUrl || "/images/Scoop-Board.webp"}
                           alt="Mystery Scoop"
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         />
                       </div>
 
-                      <div className="admin-product-tile-info admin-scoop-tile-info">
-                        <h3>Mystery Scoop (Signature)</h3>
+                      <div className="admin-scoop-product-content">
+                        <div>
+                          <h3>Mystery Scoop (Signature)</h3>
+                          <span className="admin-scoop-manage-label">
+                            Manage scoop settings
+                          </span>
+                        </div>
 
                         <div className="admin-scoop-pricing">
                           <div>
