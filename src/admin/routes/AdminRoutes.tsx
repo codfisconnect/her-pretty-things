@@ -21,25 +21,34 @@ function AdminRoutes() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
+
     getAdminSession()
-      .then((session) => setAuthenticated(session.authenticated))
-      .catch(() => setAuthenticated(false));
+      .then((session) => {
+        if (!cancelled) setAuthenticated(session.authenticated);
+      })
+      .catch((error) => {
+        console.error("Admin session check failed:", error);
+        if (!cancelled) setAuthenticated(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
     <Routes>
       <Route
         path="login"
-        element={
-          <AdminLogin onLogin={() => setAuthenticated(true)} />
-        }
+        element={<AdminLogin onLogin={() => setAuthenticated(true)} />}
       />
 
       <Route
         path="*"
         element={
           authenticated === null ? (
-            <div className="admin-loading">
+            <div className="admin-loading" role="status" aria-live="polite">
               Checking admin session...
             </div>
           ) : authenticated ? (
@@ -55,30 +64,18 @@ function AdminRoutes() {
                 />
 
                 <Routes>
-                  <Route
-                    index
-                    element={<Dashboard />}
-                  />
+                  <Route index element={<Dashboard />} />
 
-                  <Route
-                    path="orders"
-                    element={<Orders />}
-                  />
+                  <Route path="orders" element={<Orders />} />
 
                   <Route
                     path="orders/:orderId"
                     element={<OrderDetails />}
                   />
 
-                  <Route
-                    path="products"
-                    element={<Products />}
-                  />
+                  <Route path="products" element={<Products />} />
 
-                  <Route
-                    path="products/add"
-                    element={<AddProduct />}
-                  />
+                  <Route path="products/add" element={<AddProduct />} />
 
                   <Route
                     path="products/:productId"
@@ -89,27 +86,21 @@ function AdminRoutes() {
                     path="products/:productId/edit"
                     element={<EditProduct />}
                   />
+
                   <Route
                     path="scoop-management"
                     element={<ScoopManagement />}
                   />
+
                   <Route
                     path="*"
-                    element={
-                      <Navigate
-                        to="/admin"
-                        replace
-                      />
-                    }
+                    element={<Navigate to="/admin" replace />}
                   />
                 </Routes>
               </div>
             </div>
           ) : (
-            <Navigate
-              to="/admin/login"
-              replace
-            />
+            <Navigate to="/admin/login" replace />
           )
         }
       />
