@@ -17,6 +17,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
+  gap: 12px;
 }
 
 .home-product-row-heading h3 {
@@ -25,6 +26,37 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+.home-product-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-product-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #9c6270;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.home-product-view-all:hover {
+  color: #c15f76;
+}
+
+.home-product-view-all svg {
+  transition: transform 0.2s ease;
+}
+
+.home-product-view-all:hover svg {
+  transform: translateX(2px);
 }
 
 .home-product-row-controls {
@@ -97,34 +129,6 @@
   width: 100%;
 }
 
-.home-see-all-card {
-  flex: 0 0 110px;
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px dashed #d8c5c8;
-  border-radius: 10px;
-  background: #fffafa;
-  color: #765c61;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 600;
-  scroll-snap-align: start;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.home-see-all-card:hover {
-  background: #fdf1f4;
-  border-color: #c99ca5;
-  color: #a56e78;
-}
-
 .home-products-message {
   padding: 32px 16px;
   text-align: center;
@@ -164,6 +168,14 @@
     letter-spacing: 0.8px;
   }
 
+  .home-product-row-actions {
+    gap: 0;
+  }
+
+  .home-product-view-all {
+    font-size: 9.5px;
+  }
+
   .home-product-row-controls {
     display: none;
   }
@@ -179,10 +191,6 @@
     flex: 0 0 135px;
   }
 
-  .home-see-all-card {
-    flex: 0 0 95px;
-    font-size: 10px;
-  }
 }
 
 /* =========================================
@@ -194,9 +202,6 @@
     flex-basis: 138px;
   }
 
-  .home-see-all-card {
-    flex-basis: 90px;
-  }
 }
 
 /* =========================================
