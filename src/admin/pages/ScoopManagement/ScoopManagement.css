@@ -582,3 +582,58 @@
         font-size: 8.5px;
     }
 }
+
+
+/* Primary save action for Scoop settings */
+.scoop-management-page .admin-scoop-save-settings {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 1px solid #30292b;
+    border-radius: 9px;
+    background: #30292b;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(48, 41, 43, 0.12);
+    transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.scoop-management-page .admin-scoop-save-settings:hover:not(:disabled) {
+    background: #473d40;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(48, 41, 43, 0.16);
+}
+
+.scoop-management-page .admin-scoop-save-settings:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.scoop-management-page .admin-scoop-save-settings:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.scoop-management-page .admin-scoop-section-header {
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+    .scoop-management-page .admin-scoop-section-header {
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .scoop-management-page .admin-scoop-save-settings {
+        width: 100%;
+        min-height: 40px;
+        font-size: 11px;
+    }
+}
