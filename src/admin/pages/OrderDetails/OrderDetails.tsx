@@ -62,7 +62,11 @@ function OrderDetails() {
 
         <div className="admin-status-editor">
           <div className="admin-select-wrap">
-            <select value={status} onChange={(event) => setStatus(event.target.value as AdminOrderStatus)}>
+            <select
+              className={status ? `admin-status-select status-${status.toLowerCase()}` : ''}
+              value={status}
+              onChange={(event) => setStatus(event.target.value as AdminOrderStatus)}
+            >
               <option value="">Choose status</option>
               {statuses.map((value) => (
                 <option value={value} key={value}>
@@ -120,25 +124,19 @@ function OrderDetails() {
 
         <InfoPanel title="Shipping address">
           <p>
-            {order.address.fullName}
-            <br />
             {order.address.addressLine1}
             <br />
             {order.address.addressLine2 && <>{order.address.addressLine2}<br /></>}
             {order.address.city}, {order.address.state} {order.address.pincode}
-            <br />
-            {order.address.phoneNumber}
           </p>
         </InfoPanel>
 
         <InfoPanel title="Payment">
-          <p>
-            Status <strong>{order.paymentStatus}</strong>
-            <br />
-            Razorpay payment ID
-            <br />
-            <strong>{order.razorpayPaymentId || 'Not available'}</strong>
-          </p>
+          <div className={`admin-payment-summary status-${order.paymentStatus.toLowerCase()}`}>
+            <span className="admin-payment-badge">{order.paymentStatus}</span>
+            <span className="admin-payment-id-label">Razorpay payment ID</span>
+            <strong className="admin-payment-id">{order.razorpayPaymentId || 'Not available'}</strong>
+          </div>
         </InfoPanel>
       </div>
 
