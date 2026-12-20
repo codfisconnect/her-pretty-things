@@ -53,6 +53,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
     e.preventDefault();
     e.stopPropagation();
     if (!cartItem) return;
+
+    if (cartItem.quantity <= 1) {
+      await removeFromCart(cartItem.id);
+      return;
+    }
+
     await updateQuantity(cartItem.id, cartItem.quantity - 1);
   };
 
