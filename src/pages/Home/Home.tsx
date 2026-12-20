@@ -45,24 +45,35 @@ function ProductCarousel({
       <div className="home-product-row-heading">
         <h3>{title}</h3>
 
-        <div className="home-product-row-controls">
-          <button
-            type="button"
-            className="home-carousel-arrow"
-            aria-label={`Previous ${title} products`}
-            onClick={() => scrollCarousel("left")}
+        <div className="home-product-row-actions">
+          <Link
+            to={viewAllPath}
+            className="home-product-view-all"
+            aria-label={`View all ${title} products`}
           >
-            <ArrowLeft size={16} />
-          </button>
+            <span>View all</span>
+            <ArrowRight size={13} aria-hidden="true" />
+          </Link>
 
-          <button
-            type="button"
-            className="home-carousel-arrow"
-            aria-label={`Next ${title} products`}
-            onClick={() => scrollCarousel("right")}
-          >
-            <ArrowRight size={16} />
-          </button>
+          <div className="home-product-row-controls">
+            <button
+              type="button"
+              className="home-carousel-arrow"
+              aria-label={`Previous ${title} products`}
+              onClick={() => scrollCarousel("left")}
+            >
+              <ArrowLeft size={16} />
+            </button>
+
+            <button
+              type="button"
+              className="home-carousel-arrow"
+              aria-label={`Next ${title} products`}
+              onClick={() => scrollCarousel("right")}
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -76,10 +87,6 @@ function ProductCarousel({
           </div>
         ))}
 
-        <Link to={viewAllPath} className="home-see-all-card">
-          <span>See All</span>
-          <ArrowRight size={18} />
-        </Link>
       </div>
     </div>
   );
