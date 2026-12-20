@@ -1918,63 +1918,121 @@
   padding: 12px 0 16px;
 }
 
-.search-panel input {
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
-  height: 44px;
-  padding: 0 16px;
-
+  min-height: 48px;
+  padding: 5px;
+  box-sizing: border-box;
   border: 1px solid #ead6da;
-  border-radius: 10px;
-
+  border-radius: 13px;
   background: #ffffff;
-  color: #4f3a3f;
+  box-shadow: 0 6px 18px rgba(117, 76, 83, 0.07);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
 
+.search-input-wrapper:focus-within {
+  border-color: #dca8b4;
+  box-shadow: 0 7px 20px rgba(180, 120, 135, 0.11);
+}
+
+.search-bar-icon {
+  flex: 0 0 auto;
+  margin-left: 9px;
+  color: #a67780;
+}
+
+.search-input-wrapper input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 9px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #4f3a3f;
   font-family: inherit;
   font-size: 16px !important;
-
-  outline: none;
   box-sizing: border-box;
 }
 
-.search-panel input::placeholder {
+.search-input-wrapper input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.search-input-wrapper input::placeholder {
   color: #b4979d;
 }
 
-.search-panel input:focus {
-  border-color: #d9aab5;
-  box-shadow: 0 2px 8px rgba(180, 120, 135, 0.08);
+.search-clear-btn,
+.search-submit-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  cursor: pointer;
 }
 
+.search-clear-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff5f7;
+  color: #9a727b;
+}
+
+.search-clear-btn:hover {
+  background: #fdebef;
+  color: #b44f68;
+}
+
+.search-submit-btn {
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: #30292b;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.search-submit-btn:hover {
+  background: #db2777;
+  transform: translateY(-1px);
+}
+
+.search-submit-btn:active {
+  transform: translateY(0);
+}
 
 /* Search Results */
 
 .search-results {
   margin-top: 10px;
-
   max-height: 350px;
   overflow-y: auto;
-
   background: #ffffff;
   border: 1px solid #f0dfe3;
-  border-radius: 10px;
-
-  box-shadow: 0 5px 18px rgba(100, 70, 80, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 8px 22px rgba(100, 70, 80, 0.10);
 }
-
 
 /* Individual Result */
 
 .search-result-item {
   display: flex;
   align-items: center;
-
   gap: 12px;
   padding: 10px 12px;
-
   text-decoration: none;
-
   border-bottom: 1px solid #f5e8ea;
-
   transition: background 0.2s ease;
 }
 
@@ -1986,20 +2044,15 @@
   background: #fdf1f3;
 }
 
-
 /* Product Image */
 
 .search-result-item img {
   width: 55px;
   height: 55px;
-
   object-fit: cover;
-
   border-radius: 8px;
-
   flex-shrink: 0;
 }
-
 
 /* Product Details */
 
@@ -2011,49 +2064,69 @@
 
 .search-result-item strong {
   color: #4f3a3f;
-
   font-size: 13px;
   font-weight: 600;
 }
 
 .search-result-item span {
   color: #a66b78;
-
   font-size: 12px;
 }
-
 
 /* No Results */
 
 .search-no-results {
   margin: 0;
   padding: 16px;
-
   color: #8f777d;
-
   font-size: 13px;
   text-align: center;
 }
 
-
-/* =========================
-   MOBILE
-========================= */
+/* Mobile */
 
 @media (max-width: 768px) {
-
   .search-panel {
     width: calc(100% - 32px);
-    padding: 10px 0 14px;
+    padding: 8px 0 12px;
   }
 
-  .search-panel input {
-    height: 44px;
-    font-size: 16px !important;
+  .search-input-wrapper {
+    min-height: 46px;
+    padding: 4px;
+    border-radius: 12px;
+  }
+
+  .search-bar-icon {
+    margin-left: 8px;
+  }
+
+  .search-input-wrapper input {
+    height: 34px;
+    padding: 0 8px;
+  }
+
+  .search-submit-btn {
+    min-width: 36px;
+    width: 36px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 8px;
+  }
+
+  .search-submit-btn span {
+    display: none;
+  }
+
+  .search-clear-btn {
+    width: 26px;
+    height: 26px;
   }
 
   .search-results {
     max-height: 300px;
+    border-radius: 11px;
   }
 
   .search-result-item {
@@ -2073,6 +2146,7 @@
     font-size: 11px;
   }
 }
+
 /* =========================
    FAQ PAGE
 ========================= */
