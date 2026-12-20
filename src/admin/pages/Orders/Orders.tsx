@@ -25,6 +25,7 @@ export function Orders() {
 
   const fetchOrders = (search?: string, filter?: string) => {
     setLoading(true)
+    setMessage('')
     const currentFilter = filter !== undefined ? filter : activeFilter
     const currentSearch = search !== undefined ? search : searchTerm
 
@@ -79,11 +80,17 @@ export function Orders() {
 
         <button
           type="button"
-          className="admin-button"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.5rem 0.9rem', fontSize: '0.85rem' }}
+          className={`admin-button admin-refresh-button ${loading ? 'is-refreshing' : ''}`}
           onClick={() => fetchOrders()}
+          disabled={loading}
+          aria-busy={loading}
+          aria-label={loading ? 'Refreshing orders' : 'Refresh orders'}
         >
-          <RefreshCw size={14} /> Refresh
+          <RefreshCw
+            size={14}
+            className={loading ? 'admin-refresh-icon is-spinning' : 'admin-refresh-icon'}
+          />
+          <span>{loading ? 'Refreshing...' : 'Refresh'}</span>
         </button>
       </div>
 

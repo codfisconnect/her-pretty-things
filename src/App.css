@@ -5567,3 +5567,40 @@ body {
     font-size: 7.5px;
   }
 }
+
+
+/* Orders refresh feedback */
+.admin-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 92px;
+  min-height: 36px;
+  padding: 0 0.85rem;
+  font-size: 0.8rem;
+  transition: opacity 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-refresh-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.admin-refresh-icon {
+  flex: 0 0 auto;
+}
+
+.admin-refresh-icon.is-spinning {
+  animation: adminRefreshSpin 0.8s linear infinite;
+}
+
+@keyframes adminRefreshSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
