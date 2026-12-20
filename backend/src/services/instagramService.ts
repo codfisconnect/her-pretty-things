@@ -32,7 +32,47 @@ interface CacheEntry {
 
 // 30-minute in-memory cache to maintain high homepage performance
 const CACHE_TTL_MS = 30 * 60 * 1000
+const GRAPH_API_VERSION = 'v26.0'
 let memoryCache: CacheEntry | null = null
+
+interface InstagramApiResponse {
+  ok: boolean
+  status: number
+  payload: any
+}
+
+async function fetchInstagramMedia(
+  accessToken: string,
+  accountId: string,
+  fields: string,
+): Promise<InstagramApiResponse> {
+  const urls = [
+    `https://graph.instagram.com/${GRAPH_API_VERSION}/me/media?fields=${fields}&limit=15&access_token=${encodeURIComponent(accessToken)}`,
+    `https://graph.facebook.com/${GRAPH_API_VERSION}/${encodeURIComponent(accountId)}/media?fields=${fields}&limit=15&access_token=${encodeURIComponent(accessToken)}`,
+  ]
+
+  let lastResult: InstagramApiResponse = { ok: false, status: 500, payload: null }
+
+  for (const url of urls) {
+    const response = await fetch(url, { headers: { Accept: 'application/json' } })
+    const payload = await response.json().catch(() => ({}))
+    lastResult = { ok: response.ok, status: response.status, payload }
+
+    if (response.ok) {
+      return lastResult
+    }
+
+    const error = payload?.error
+    console.warn(
+      `[Instagram] API request failed (HTTP ${response.status}):`,
+      error?.message || 'Unknown Meta API error',
+      error?.code ? `code=${error.code}` : '',
+      error?.type ? `type=${error.type}` : '',
+    )
+  }
+
+  return lastResult
+}
 
 export async function getRecentInstagramMedia(): Promise<InstagramFeedResult> {
   const profile = {
@@ -69,21 +109,12 @@ export async function getRecentInstagramMedia(): Promise<InstagramFeedResult> {
   }
 
   try {
-    // Official Instagram Graph API endpoint for professional / creator accounts
     const fields = 'id,caption,media_type,media_product_type,thumbnail_url,media_url,permalink,timestamp'
     const targetId = accountId || '28158774550411939'
-    const graphUrl = `https://graph.instagram.com/v25.0/${encodeURIComponent(targetId)}/media?fields=${fields}&limit=15&access_token=${encodeURIComponent(accessToken)}`
+    const apiResult = await fetchInstagramMedia(accessToken, targetId, fields)
 
-    const response = await fetch(graphUrl, {
-      headers: {
-        Accept: 'application/json',
-      },
-    })
-
-    if (!response.ok) {
-      console.warn(`[Instagram] Meta Graph API returned HTTP ${response.status}`)
-      
-      // If cached data exists (even if stale), serve it as resilient fallback
+    if (!apiResult.ok) {
+      // If cached data exists (even if stale), serve it as resilient fallback.
       if (memoryCache && memoryCache.data.length > 0) {
         return {
           configured: true,
@@ -100,7 +131,7 @@ export async function getRecentInstagramMedia(): Promise<InstagramFeedResult> {
       }
     }
 
-    const payload: any = await response.json()
+    const payload: any = apiResult.payload
     const rawItems: any[] = Array.isArray(payload.data) ? payload.data : []
 
     // Sort newest-first
