@@ -471,3 +471,89 @@
     flex-basis: 100%;
   }
 }
+
+/* Aligned option actions */
+.scoop-management-page .admin-scoop-option {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px;
+    align-items: center;
+    gap: 12px;
+}
+
+.scoop-management-page .admin-scoop-option-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 6px;
+    width: 72px;
+}
+
+.scoop-management-page .admin-scoop-toggle {
+    width: 72px;
+    min-height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.scoop-management-page .admin-scoop-toggle-track {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 17px;
+}
+
+.scoop-management-page .admin-scoop-toggle-thumb {
+    top: 2px;
+    left: 2px;
+    width: 13px;
+    height: 13px;
+}
+
+.scoop-management-page .admin-scoop-toggle.active .admin-scoop-toggle-thumb {
+    transform: translateX(13px);
+}
+
+.scoop-management-page .admin-scoop-delete-button {
+    width: 72px;
+    min-height: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #5f5158;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.scoop-management-page .admin-scoop-delete-button:hover {
+    color: #a34861;
+}
+
+@media (max-width: 700px) {
+    .scoop-management-page .admin-scoop-option {
+        grid-template-columns: minmax(0, 1fr) 68px;
+        gap: 10px;
+        min-height: 58px;
+        padding: 10px 12px;
+    }
+
+    .scoop-management-page .admin-scoop-option-actions {
+        width: 68px;
+    }
+
+    .scoop-management-page .admin-scoop-toggle {
+        width: 68px;
+        font-size: 8.5px;
+    }
+
+    .scoop-management-page .admin-scoop-delete-button {
+        width: 68px;
+        font-size: 10px;
+    }
+}
