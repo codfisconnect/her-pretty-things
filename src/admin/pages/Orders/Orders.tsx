@@ -71,7 +71,6 @@ export function Orders() {
     <div className="admin-content">
       <div className="admin-page-heading" style={{ alignItems: 'flex-start' }}>
         <div>
-          <p className="admin-kicker">Her Pretty Things</p>
           <h2>Order Management</h2>
           <p style={{ color: '#716269', fontSize: '0.88rem', margin: '0.25rem 0 0' }}>
             Track customer orders, payments, fulfillment, and shipments.
@@ -199,7 +198,7 @@ export function Orders() {
 
               return (
                 <Link
-                  className="admin-table-row"
+                  className={`admin-table-row ${order.paymentStatus === 'PAID' ? 'has-paid-payment' : ''}`}
                   to={`/admin/orders/${order.id}`}
                   key={order.id}
                 >
@@ -226,7 +225,9 @@ export function Orders() {
 
                   <strong>₹{order.totalAmount.toLocaleString('en-IN')}</strong>
 
-                  <span className={`admin-status status-${order.paymentStatus.toLowerCase()}`}>
+                  <span
+                    className={`admin-status admin-order-payment-status status-${order.paymentStatus.toLowerCase()}`}
+                  >
                     {order.paymentStatus}
                   </span>
 
