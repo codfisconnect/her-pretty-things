@@ -18,6 +18,10 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
   const [adding, setAdding] = useState(false);
 
   const isWishlisted = isInWishlist(product.id);
+  const cartItem = cart?.items.find(
+    (item) => item.productId === product.id && !item.isCustomizedScoop && !item.isByob,
+  );
+  const cartQuantity = cartItem?.quantity ?? 0;
 
   const hasDiscount = product.mrp !== undefined && product.mrp !== null && product.mrp > product.price;
   const discountPercent = hasDiscount
@@ -43,6 +47,20 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
       console.error("Could not add product to cart:", error);
       setAdding(false);
     }
+  };
+
+  const handleDecreaseQuantity = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!cartItem) return;
+    await updateQuantity(cartItem.id, cartItem.quantity - 1);
+  };
+
+  const handleIncreaseQuantity = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!cartItem || cartItem.quantity >= product.stock) return;
+    await updateQuantity(cartItem.id, cartItem.quantity + 1);
   };
 
   const handleWishlistClick = (e: React.MouseEvent) => {
@@ -119,27 +137,67 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
             )}
           </div>
 
-          <button
-            type="button"
-            className={`add-cart-button ${adding ? "added" : ""} ${product.stock <= 0 ? "out-of-stock" : ""}`}
-            aria-label={product.stock <= 0 ? `${product.name} is out of stock` : `Add ${product.name} to cart`}
-            onClick={handleAddToCart}
-            disabled={adding || product.stock <= 0}
-          >
-            {product.stock <= 0 ? (
+          {product.stock <= 0 ? (
+            <button
+              type="button"
+              className="add-cart-button out-of-stock"
+              aria-label={`${product.name} is out of stock`}
+              disabled
+            >
               <span>Out</span>
-            ) : adding ? (
-              <>
-                <Check size={13} />
-                <span>Added</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag size={13} />
-                <span>Add</span>
-              </>
-            )}
-          </button>
+            </button>
+          ) : cartItem ? (
+            <div
+              className="cart-quantity-control"
+              role="group"
+              aria-label={`${product.name} quantity in cart: ${cartQuantity}`}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+            >
+              <button
+                type="button"
+                className="cart-quantity-button"
+                onClick={handleDecreaseQuantity}
+                aria-label={cartQuantity === 1 ? `Remove ${product.name} from cart` : `Decrease ${product.name} quantity`}
+              >
+                −
+              </button>
+              <span className="cart-quantity-value" aria-live="polite">
+                {cartQuantity}
+              </span>
+              <button
+                type="button"
+                className="cart-quantity-button"
+                onClick={handleIncreaseQuantity}
+                disabled={cartQuantity >= product.stock}
+                aria-label={`Increase ${product.name} quantity`}
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={`add-cart-button ${adding ? "added" : ""}`}
+              aria-label={`Add ${product.name} to cart`}
+              onClick={handleAddToCart}
+              disabled={adding}
+            >
+              {adding ? (
+                <>
+                  <Check size={13} />
+                  <span>Added</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag size={13} />
+                  <span>Add</span>
+                </>
+              )}
+            </button>
+          )}
         </div>
       </div>
     </article>
