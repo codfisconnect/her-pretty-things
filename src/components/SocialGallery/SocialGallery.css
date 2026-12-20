@@ -486,3 +486,30 @@
     font-size: 1.15rem;
   }
 }
+
+
+/* Refined Instagram CTA */
+@media (max-width: 640px) {
+  .instagram-footer-cta-wrapper {
+    margin-top: 10px;
+    justify-content: flex-start;
+  }
+
+  .instagram-see-more-btn {
+    min-height: 32px;
+    padding: 0 12px;
+    border: 1px solid #ead0d7;
+    border-radius: 999px;
+    background: #fff8fa;
+    color: #9b6270;
+    font-size: 11.5px;
+    box-shadow: 0 3px 10px rgba(180, 80, 120, 0.06);
+  }
+
+  .instagram-see-more-btn:hover {
+    color: #c15f76;
+    border-color: #db9eac;
+    background: #fff2f5;
+    transform: translateX(0);
+  }
+}
