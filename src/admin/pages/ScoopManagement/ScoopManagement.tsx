@@ -459,10 +459,6 @@ function ScoopManagement() {
     <div className="admin-page scoop-management-page">
       <div className="admin-scoop-header">
         <div>
-          <span className="admin-eyebrow">
-            HER PRETTY THINGS
-          </span>
-
           <h1>Scoop Management</h1>
 
           <p>
