@@ -9,7 +9,10 @@ export type AdminOrderStatus =
 
 export interface AdminOrderItem {
   id: string;
+  productId?: string | null;
   productName: string;
+  productSlug?: string | null;
+  productImage?: string | null;
   quantity: number;
   unitPrice: number;
   totalPrice: number;

@@ -3,7 +3,18 @@ import { getDatabase } from '../config/database.js'
 import { HttpError } from '../middleware/errorHandler.js'
 import { notifyOrderStatusUpdate } from './notificationService.js'
 
-const orderInclude = { address: true, items: true } as const
+const orderInclude = {
+  address: true,
+  items: {
+    include: {
+      product: {
+        include: {
+          images: true,
+        },
+      },
+    },
+  },
+} as const
 
 function serializeOrder(order: any) {
   return {
@@ -26,7 +37,10 @@ function serializeOrder(order: any) {
     address: order.address,
     items: (order.items || []).map((item: any) => ({
       id: item.id,
+      productId: item.productId || null,
       productName: item.productName,
+      productSlug: item.product?.slug || null,
+      productImage: item.product?.images?.[0]?.url || null,
       quantity: item.quantity,
       mrpAtPurchase: item.mrpAtPurchase,
       unitPrice: item.unitPrice,
