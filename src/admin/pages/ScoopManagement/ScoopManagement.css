@@ -667,3 +667,76 @@
         padding: 0 13px;
     }
 }
+
+
+/* Category option sections: title left, Add right */
+.scoop-management-page .admin-scoop-options-header {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.scoop-management-page .admin-scoop-options-header > div:first-child {
+    min-width: 0;
+}
+
+.scoop-management-page .admin-scoop-options-header .admin-scoop-add-button {
+    flex: 0 0 auto;
+    min-width: 64px;
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* Three fixed action zones: option left, Active centered, Delete right */
+.scoop-management-page .admin-scoop-option {
+    grid-template-columns: minmax(0, 1fr) 76px 54px;
+}
+
+.scoop-management-page .admin-scoop-option > .admin-scoop-toggle {
+    justify-self: center;
+}
+
+.scoop-management-page .admin-scoop-option > .admin-scoop-delete-button {
+    justify-self: end;
+}
+
+@media (max-width: 700px) {
+    .scoop-management-page .admin-scoop-options-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .scoop-management-page .admin-scoop-options-header h2 {
+        font-size: 18px;
+    }
+
+    .scoop-management-page .admin-scoop-options-header p {
+        font-size: 11px;
+    }
+
+    .scoop-management-page .admin-scoop-options-header .admin-scoop-add-button {
+        min-width: 58px;
+        min-height: 32px;
+        padding: 0 9px;
+        font-size: 9px;
+    }
+
+    .scoop-management-page .admin-scoop-option {
+        grid-template-columns: minmax(0, 1fr) 76px 54px;
+        gap: 7px;
+        padding: 9px 10px 9px 12px;
+    }
+
+    .scoop-management-page .admin-scoop-option > .admin-scoop-toggle {
+        justify-self: center;
+    }
+
+    .scoop-management-page .admin-scoop-option > .admin-scoop-delete-button {
+        justify-self: end;
+    }
+}
