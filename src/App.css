@@ -4963,3 +4963,140 @@ body {
     word-break: break-word;
   }
 }
+
+
+.admin-status-select {
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-select-wrap .admin-status-select.status-processing {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a5b17;
+}
+
+.admin-select-wrap .admin-status-select.status-shipped {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #35658a;
+}
+
+.admin-select-wrap .admin-status-select.status-delivered {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #367a4a;
+}
+
+.admin-select-wrap .admin-status-select.status-cancelled {
+  background: #fff1f2;
+  border-color: #fecdd3;
+  color: #a44b5d;
+}
+
+.admin-payment-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-payment-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-payment-summary.status-paid .admin-payment-badge {
+  background: #ecfdf3;
+  color: #257a46;
+  border: 1px solid #bbf7d0;
+}
+
+.admin-payment-summary.status-pending .admin-payment-badge {
+  background: #fff7ed;
+  color: #9a5b17;
+  border: 1px solid #fed7aa;
+}
+
+.admin-payment-summary.status-failed .admin-payment-badge,
+.admin-payment-summary.status-refunded .admin-payment-badge {
+  background: #fff1f2;
+  color: #a44b5d;
+  border: 1px solid #fecdd3;
+}
+
+.admin-payment-id-label {
+  color: #897579;
+  font-size: 10px;
+}
+
+.admin-payment-id {
+  color: #3f3436;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 650px) {
+  .admin-page-heading {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .admin-page-heading h2 {
+    font-size: 28px;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-status-editor {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .admin-status-editor .admin-select-wrap,
+  .admin-status-editor .admin-select-wrap select,
+  .admin-status-editor .admin-primary-button {
+    width: 100%;
+  }
+
+  .admin-select-wrap svg {
+    right: 11px;
+  }
+
+  .admin-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .admin-info-panel {
+    min-height: 0;
+    padding: 14px;
+  }
+
+  .admin-info-panel p:last-child {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .admin-panel {
+    padding: 18px;
+  }
+
+  .admin-totals {
+    max-width: none;
+    width: 100%;
+  }
+}
