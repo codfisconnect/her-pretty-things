@@ -6,6 +6,7 @@ import { notifyOrderCancelled } from './notificationService.js'
 import { validateAndNormalizeShipping } from '../utils/addressValidation.js'
 import { lookupPincode } from './pincodeService.js'
 import { checkAddressConsistency } from '../utils/indiaLocations.js'
+import { calculateCartShipping } from './cartService.js'
 
 export interface ShippingInput {
   fullName: string
@@ -186,14 +187,9 @@ export async function createOrder(input: CreateOrderInput) {
     }
   }
 
-  // Calculate base financial totals
-  let subtotal = 0
-  let shippingAmount = 0
-
-  for (const item of cart.items) {
-    subtotal += item.subtotal
-    shippingAmount = Math.max(shippingAmount, item.shipping)
-  }
+  // Calculate authoritative server-side financial totals.
+  const subtotal = cart.items.reduce((sum: number, item: any) => sum + item.subtotal, 0)
+  const shippingAmount = await calculateCartShipping(cart.items)
 
   // Reward code validation
   let rewardDiscount = 0

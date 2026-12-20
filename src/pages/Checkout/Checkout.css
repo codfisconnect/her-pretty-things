@@ -466,3 +466,34 @@
     width: 100%;
   }
 }
+
+/* Strong mobile override: every checkout field gets its own full-width row. */
+@media (max-width: 600px) {
+  .checkout-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .checkout-input-group,
+  .checkout-input-group.full,
+  .checkout-input-group.half,
+  .checkout-input-group.third,
+  .pincode-status-wrap {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .checkout-input-group > span:first-child {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+
+  .checkout-input-group input,
+  .checkout-input-group select,
+  .checkout-promo-box input {
+    width: 100%;
+    min-width: 0;
+  }
+}

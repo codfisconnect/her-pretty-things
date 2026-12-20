@@ -4935,3 +4935,31 @@ body {
     height: 180px;
   }
 }
+
+@media (max-width: 600px) {
+  .payment-success-page {
+    min-height: auto;
+    padding: 40px 16px 70px;
+  }
+
+  .payment-success-card {
+    max-width: 100%;
+    padding: 36px 20px;
+  }
+
+  .success-order-id {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .success-order-id strong {
+    margin-left: 0;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

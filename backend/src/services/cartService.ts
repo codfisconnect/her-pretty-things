@@ -147,8 +147,17 @@ function validateQuantity(quantity: number | undefined): number {
   return quantity
 }
 
+const STANDARD_PRODUCT_SHIPPING_FEE = 150
+
 export async function calculateCartShipping(items: any[]): Promise<number> {
   let shipping = 0
+  const hasStandardProducts = items.some(
+    (item: any) => Boolean(item.productId) && !item.isCustomizedScoop && !item.isByob,
+  )
+
+  if (hasStandardProducts) {
+    shipping += STANDARD_PRODUCT_SHIPPING_FEE
+  }
 
   // 1. Scoop shipping
   const totalScoops = items.reduce((sum, item) => {
