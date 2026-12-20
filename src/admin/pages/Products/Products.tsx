@@ -152,13 +152,13 @@ function Products() {
               </div>
 
               {isScoopCat ? (
-                <div className="admin-product-grid">
+                <div className="admin-product-grid admin-scoop-grid">
                   {scoopConfig && (
                     <Link
                       to="/admin/scoop-management"
-                      className="admin-product-tile"
+                      className="admin-product-tile admin-scoop-tile"
                     >
-                      <div className="admin-product-tile-image">
+                      <div className="admin-product-tile-image admin-scoop-tile-image">
                         <img
                           src={scoopConfig.imageUrl || "/images/Scoop-Board.webp"}
                           alt="Mystery Scoop"
@@ -166,17 +166,18 @@ function Products() {
                         />
                       </div>
 
-                      <div className="admin-product-tile-info">
+                      <div className="admin-product-tile-info admin-scoop-tile-info">
                         <h3>Mystery Scoop (Signature)</h3>
 
-                        <div className="admin-product-tile-meta">
-                          <strong>
-                            ₹{scoopConfig.firstScoopPrice}
-                          </strong>
-
-                          <span>
-                            Additional: ₹{scoopConfig.additionalScoopPrice}
-                          </span>
+                        <div className="admin-scoop-pricing">
+                          <div>
+                            <span className="admin-scoop-price-label">First scoop</span>
+                            <strong>₹{scoopConfig.firstScoopPrice}</strong>
+                          </div>
+                          <div>
+                            <span className="admin-scoop-price-label">Additional scoop</span>
+                            <strong>₹{scoopConfig.additionalScoopPrice}</strong>
+                          </div>
                         </div>
                       </div>
                     </Link>
