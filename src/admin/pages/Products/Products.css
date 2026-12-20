@@ -115,6 +115,13 @@
 
 
 /* Scoops: one permanent special product */
+/* Keep the Scoop card horizontal even though it also uses the generic product-tile class. */
+.admin-product-tile.admin-scoop-tile {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+}
 .admin-scoop-grid {
   grid-template-columns: minmax(0, 520px);
 }
