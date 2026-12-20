@@ -44,9 +44,12 @@ export const Footer: React.FC = () => {
         {/* Brand Column */}
         <div className="footer-brand">
           <Link className="brand" to="/" aria-label="Her Pretty Things Home">
-            <span className="brand-mark">
-              <img src={Logo} alt="Her Pretty Things Logo" />
-            </span>
+            <img
+              className="site-brand-logo"
+              src={Logo}
+              alt=""
+              aria-hidden="true"
+            />
             <span>Her Pretty Things</span>
           </Link>
           <p className="footer-tagline">
