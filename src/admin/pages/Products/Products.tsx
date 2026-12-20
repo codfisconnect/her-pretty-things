@@ -107,7 +107,7 @@ function Products() {
               );
 
           const isExpanded = Boolean(expandedCategories[category.key]);
-          const visibleProducts = isExpanded ? categoryProducts : categoryProducts.slice(0, 5);
+          const visibleProducts = isExpanded ? categoryProducts : categoryProducts.slice(0, 2);
           const totalCount = isScoopCat
             ? (scoopConfig ? 1 : 0) + categoryProducts.length
             : categoryProducts.length;
@@ -126,7 +126,7 @@ function Products() {
                   </span>
                 </div>
 
-                {categoryProducts.length > 5 && (
+                {!isScoopCat && categoryProducts.length > 2 && (
                   <button
                     type="button"
                     className="category-view-all"
