@@ -62,7 +62,7 @@ function OrderDetails() {
   return (
     <div className="admin-content">
       <Link className="admin-back-link" to="/admin/orders">
-        <ArrowLeft size={16} /> All orders
+        <ArrowLeft size={16} /> <span>Back to Orders</span>
       </Link>
 
       <div className="admin-page-heading">
