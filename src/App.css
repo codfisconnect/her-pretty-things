@@ -4029,7 +4029,15 @@
   }
 
   .admin-content {
-    padding: 25px 16px 55px;
+    padding: 22px 16px 50px;
+  }
+
+  .admin-recent-orders-panel {
+    margin-top: 18px;
+  }
+
+  .admin-secondary-metrics-section {
+    margin-top: 24px;
   }
 
   .admin-page-heading {
@@ -4042,8 +4050,15 @@
     font-size: 34px;
   }
 
-  .admin-metric-grid {
+  .admin-primary-metrics {
     grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .admin-secondary-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
   }
 
   .admin-metric {
@@ -5392,5 +5407,163 @@ body {
 
   .admin-product-id-row {
     gap: 6px;
+  }
+}
+
+
+/* Admin dashboard hierarchy */
+.admin-page-description {
+  margin: 6px 0 0;
+  color: #776c6e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-primary-metrics {
+  margin-bottom: 0;
+}
+
+.admin-primary-metrics .admin-metric {
+  min-height: 96px;
+}
+
+.admin-recent-orders-panel {
+  margin-top: 22px;
+}
+
+.admin-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.admin-section-heading h3 {
+  margin: 0;
+  color: #30292b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.admin-secondary-metrics-section {
+  margin-top: 28px;
+}
+
+.admin-secondary-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.admin-secondary-metric {
+  min-height: 64px;
+  padding: 11px 12px;
+  border: 1px solid #f0e4e5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.admin-secondary-metric span {
+  display: block;
+  color: #897579;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.admin-secondary-metric strong {
+  display: block;
+  margin-top: 7px;
+  color: #30292b;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.admin-order-payment-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  min-height: 24px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.admin-order-payment-status.status-paid {
+  background: #ecfdf3;
+  border: 1px solid #bbf7d0;
+  color: #257a46;
+}
+
+.admin-order-payment-status.status-pending,
+.admin-order-payment-status.status-pending_payment {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #9a5b17;
+}
+
+.admin-order-payment-status.status-failed,
+.admin-order-payment-status.status-refunded {
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #a44b5d;
+}
+
+.admin-table-row.has-paid-payment {
+  box-shadow: inset 3px 0 0 #4caf77;
+}
+
+@media (max-width: 900px) {
+  .admin-secondary-metric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-order-payment-status {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 650px) {
+  .admin-primary-metrics .admin-metric {
+    min-height: 86px;
+    padding: 11px;
+  }
+
+  .admin-primary-metrics .admin-metric strong {
+    font-size: 21px;
+    margin-top: 10px;
+  }
+
+  .admin-section-heading h3 {
+    font-size: 19px;
+  }
+
+  .admin-secondary-metrics-section {
+    margin-top: 22px;
+  }
+
+  .admin-secondary-metric {
+    min-height: 58px;
+    padding: 9px 10px;
+  }
+
+  .admin-secondary-metric strong {
+    font-size: 17px;
+    margin-top: 5px;
+  }
+
+  .admin-order-payment-status {
+    min-width: 62px;
+    min-height: 23px;
+    padding: 0 7px;
+    font-size: 7.5px;
   }
 }
