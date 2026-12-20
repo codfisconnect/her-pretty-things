@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import type { CSSProperties } from 'react'
 import './SeasonalStorefrontParticles.css'
 
 type SeasonalParticle = {
@@ -51,7 +52,7 @@ function SeasonalStorefrontParticles() {
               '--particle-opacity': particle.opacity,
               '--particle-drift': particle.drift,
               '--particle-blur': particle.blur,
-            } as React.CSSProperties
+            } as CSSProperties
           }
         >
           <span className="seasonal-particle-glyph">{particle.symbol}</span>
