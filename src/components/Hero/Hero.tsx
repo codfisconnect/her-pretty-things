@@ -46,10 +46,11 @@ function Hero({
                 </Link>
 
                 <Link
-                  className="button button-outline hero-btn-secondary"
+                  className="hero-byob-link"
                   to="/byob"
                 >
-                  <span>BUILD YOUR OWN BOX</span>
+                  <span>Build Your Own Box</span>
+                  <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
 
