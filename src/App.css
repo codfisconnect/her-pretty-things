@@ -316,6 +316,30 @@
   transform: translateY(-2px);
 }
 
+.hero-byob-link {
+  border: 1.5px solid #d4a9b2;
+  color: #3b2e32;
+  background: transparent;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.hero-byob-link:hover {
+  border-color: #db2777;
+  color: #db2777;
+  background: rgba(251, 207, 232, 0.25);
+  transform: translateY(-2px);
+}
+
 .hero-note {
   display: flex;
   align-items: center;
