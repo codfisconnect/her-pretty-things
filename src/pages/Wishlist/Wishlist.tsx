@@ -1,4 +1,4 @@
-import { Heart, ShoppingBag, ArrowRight } from "lucide-react";
+import { Heart, ShoppingBag, ArrowRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useWishlist } from "../../context/WishlistContext";
 import { useCart } from "../../context/CartContext";
@@ -7,7 +7,7 @@ import "./Wishlist.css";
 
 const Wishlist = () => {
   const { wishlist, removeFromWishlist } = useWishlist();
-  const { addToCart } = useCart();
+  const { cart, addToCart } = useCart();
 
   const handleAddToCart = async (product: Product) => {
     try {
@@ -47,8 +47,12 @@ const Wishlist = () => {
               ? Math.round(((product.mrp! - product.price) / product.mrp!) * 100)
               : 0;
 
+            const cartItem = cart?.items.find(
+              (item) => item.productId === product.id && !item.isCustomizedScoop && !item.isByob,
+            );
+
             return (
-              <article className="wishlist-card" key={product.id}>
+              <article className={`wishlist-card ${cartItem ? "is-in-cart" : ""}`} key={product.id}>
                 <Link to={`/product/${product.id}`} className="wishlist-image-link">
                   <img
                     src={product.image}
@@ -80,14 +84,30 @@ const Wishlist = () => {
                     )}
                   </div>
 
+                  {cartItem && (
+                    <div className="wishlist-cart-state">
+                      <Check size={12} />
+                      In Cart · {cartItem.quantity}
+                    </div>
+                  )}
+
                   <div className="wishlist-actions">
                     <button
                       type="button"
-                      className="wishlist-add-cart"
+                      className={`wishlist-add-cart ${cartItem ? "is-in-cart" : ""}`}
                       onClick={() => handleAddToCart(product)}
                     >
-                      <ShoppingBag size={14} />
-                      Add to Cart
+                      {cartItem ? (
+                        <>
+                          <ShoppingBag size={13} />
+                          Add Another
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag size={13} />
+                          Add to Cart
+                        </>
+                      )}
                     </button>
 
                     <button
