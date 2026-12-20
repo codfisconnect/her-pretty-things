@@ -10,10 +10,10 @@
   position: absolute;
   top: -14px;
   left: var(--particle-left);
-  color: rgba(204, 110, 132, 0.78);
+  color: rgba(205, 98, 124, 0.88);
   font-size: var(--particle-size);
   line-height: 1;
-  opacity: calc(var(--particle-opacity) + 0.08);
+  opacity: calc(var(--particle-opacity) + 0.10);
   filter: blur(var(--particle-blur));
   animation: seasonalParticleFall var(--particle-duration) linear var(--particle-delay) infinite;
 }
@@ -23,8 +23,8 @@
   text-shadow:
     0 0 2px rgba(255, 250, 248, 0.95),
     0 0 5px rgba(255, 250, 248, 0.75),
-    0 0 9px rgba(232, 141, 160, 0.36),
-    0 1px 3px rgba(82, 50, 58, 0.34);
+    0 0 11px rgba(232, 141, 160, 0.46),
+    0 1px 3px rgba(82, 50, 58, 0.42);
   animation: seasonalParticleDrift 4.5s ease-in-out infinite alternate;
 }
 
@@ -80,7 +80,11 @@
   }
 
   .seasonal-particle-glyph {
-    animation-duration: 5.5s;
+    animation-duration: 4.8s;
+  }
+
+  .seasonal-particle {
+    filter: blur(var(--particle-blur));
   }
 }
 
