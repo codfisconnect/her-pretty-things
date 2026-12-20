@@ -386,36 +386,38 @@ function ScoopManagement() {
               </span>
             </div>
 
-            <button
-              type="button"
-              className={
-                option.active
-                  ? 'admin-scoop-toggle active'
-                  : 'admin-scoop-toggle'
-              }
-              onClick={() =>
-                handleOptionToggle(type, option)
-              }
-              aria-pressed={option.active}
-            >
-              <span className="admin-scoop-toggle-track">
-                <span className="admin-scoop-toggle-thumb" />
-              </span>
+            <div className="admin-scoop-option-actions">
+              <button
+                type="button"
+                className={
+                  option.active
+                    ? 'admin-scoop-toggle active'
+                    : 'admin-scoop-toggle'
+                }
+                onClick={() =>
+                  handleOptionToggle(type, option)
+                }
+                aria-pressed={option.active}
+              >
+                <span className="admin-scoop-toggle-track">
+                  <span className="admin-scoop-toggle-thumb" />
+                </span>
 
-              <span>
-                {option.active
-                  ? 'Active'
-                  : 'Inactive'}
-              </span>
-            </button>
+                <span>
+                  {option.active
+                    ? 'Active'
+                    : 'Inactive'}
+                </span>
+              </button>
 
-            <button
-              type="button"
-              className="admin-scoop-delete-button"
-              onClick={() => handleDeleteOption(type, option)}
-            >
-              Delete
-            </button>
+              <button
+                type="button"
+                className="admin-scoop-delete-button"
+                onClick={() => handleDeleteOption(type, option)}
+              >
+                Delete
+              </button>
+            </div>
 
           </div>
         ))}
