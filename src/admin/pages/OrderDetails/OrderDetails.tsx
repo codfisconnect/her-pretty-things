@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowLeft, Check, ChevronDown, Gift, Package } from 'lucide-react'
+import { ArrowLeft, Check, ChevronDown, Copy, Gift, Package } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { getAdminOrder, updateAdminOrderStatus, type AdminOrder, type AdminOrderStatus } from '../../../services/adminService'
 
@@ -13,6 +13,18 @@ function OrderDetails() {
   const [status, setStatus] = useState<AdminOrderStatus | ''>('')
   const [message, setMessage] = useState('')
   const [saving, setSaving] = useState(false)
+  const [copiedField, setCopiedField] = useState<string | null>(null)
+
+  const copyField = async (field: string, value: string) => {
+    if (!value) return
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopiedField(field)
+      window.setTimeout(() => setCopiedField((current) => current === field ? null : current), 1400)
+    } catch {
+      setMessage('Could not copy this value. Please try again.')
+    }
+  }
 
   useEffect(() => {
     if (orderId) {
@@ -113,29 +125,40 @@ function OrderDetails() {
 
       <div className="admin-detail-grid">
         <InfoPanel title="Customer">
-          <p>
-            <strong>{order.customer.name}</strong>
-            <br />
-            {order.customer.email}
-            <br />
-            {order.customer.phone}
-          </p>
+          <div className="admin-copy-list">
+            <CopyField label="Name" value={order.customer.name} field="customer-name" copiedField={copiedField} onCopy={copyField} />
+            <CopyField label="Email" value={order.customer.email} field="customer-email" copiedField={copiedField} onCopy={copyField} />
+            <CopyField label="Phone" value={order.customer.phone} field="customer-phone" copiedField={copiedField} onCopy={copyField} />
+          </div>
         </InfoPanel>
 
         <InfoPanel title="Shipping address">
-          <p>
-            {order.address.addressLine1}
-            <br />
-            {order.address.addressLine2 && <>{order.address.addressLine2}<br /></>}
-            {order.address.city}, {order.address.state} {order.address.pincode}
-          </p>
+          <div className="admin-copy-list">
+            <CopyField label="Address" value={[order.address.addressLine1, order.address.addressLine2].filter(Boolean).join(', ')} field="address" copiedField={copiedField} onCopy={copyField} />
+            <CopyField label="City" value={order.address.city} field="city" copiedField={copiedField} onCopy={copyField} />
+            <CopyField label="State" value={order.address.state} field="state" copiedField={copiedField} onCopy={copyField} />
+            <CopyField label="Pincode" value={order.address.pincode} field="pincode" copiedField={copiedField} onCopy={copyField} />
+          </div>
         </InfoPanel>
 
         <InfoPanel title="Payment">
           <div className={`admin-payment-summary status-${order.paymentStatus.toLowerCase()}`}>
             <span className="admin-payment-badge">{order.paymentStatus}</span>
             <span className="admin-payment-id-label">Razorpay payment ID</span>
-            <strong className="admin-payment-id">{order.razorpayPaymentId || 'Not available'}</strong>
+            <div className="admin-payment-copy-row">
+              <strong className="admin-payment-id">{order.razorpayPaymentId || 'Not available'}</strong>
+              {order.razorpayPaymentId && (
+                <button
+                  className={`admin-copy-button compact ${copiedField === 'payment-id' ? 'is-copied' : ''}`}
+                  type="button"
+                  onClick={() => copyField('payment-id', order.razorpayPaymentId || '')}
+                  aria-label={copiedField === 'payment-id' ? 'Payment ID copied' : 'Copy payment ID'}
+                >
+                  {copiedField === 'payment-id' ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedField === 'payment-id' ? 'Copied' : 'Copy'}</span>
+                </button>
+              )}
+            </div>
           </div>
         </InfoPanel>
       </div>
@@ -219,6 +242,40 @@ function InfoPanel({ title, children }: { title: string; children: ReactNode }) 
       <p className="admin-kicker">{title}</p>
       {children}
     </section>
+  )
+}
+
+function CopyField({
+  label,
+  value,
+  field,
+  copiedField,
+  onCopy,
+}: {
+  label: string
+  value: string
+  field: string
+  copiedField: string | null
+  onCopy: (field: string, value: string) => void
+}) {
+  const copied = copiedField === field
+  return (
+    <div className="admin-copy-field">
+      <div className="admin-copy-field-main">
+        <span className="admin-copy-field-label">{label}</span>
+        <strong className="admin-copy-field-value">{value || 'Not available'}</strong>
+      </div>
+      <button
+        className={`admin-copy-button ${copied ? 'is-copied' : ''}`}
+        type="button"
+        onClick={() => onCopy(field, value)}
+        disabled={!value}
+        aria-label={copied ? `${label} copied` : `Copy ${label}`}
+      >
+        {copied ? <Check size={13} /> : <Copy size={13} />}
+        <span>{copied ? 'Copied' : 'Copy'}</span>
+      </button>
+    </div>
   )
 }
 
