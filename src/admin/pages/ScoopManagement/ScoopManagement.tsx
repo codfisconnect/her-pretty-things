@@ -1,5 +1,6 @@
 import './ScoopManagement.css'
 import { useEffect, useState } from 'react'
+import { Save } from 'lucide-react'
 import {
   getAdminScoopConfig,
   updateAdminScoopOption,
@@ -519,11 +520,12 @@ function ScoopManagement() {
 
           <button
             type="button"
-            className="admin-button"
+            className="admin-scoop-save-settings"
             onClick={handleSaveSettings}
             disabled={saving}
           >
-            {saving ? 'Saving...' : 'Save Changes'}
+            <Save size={14} />
+            <span>{saving ? 'Saving...' : 'Save Changes'}</span>
           </button>
         </div>
 
