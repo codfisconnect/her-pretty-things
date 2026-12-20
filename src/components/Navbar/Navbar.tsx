@@ -76,22 +76,38 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="site-header">
-      {/* Announcement Bar */}
-      <div className="announcement-wrapper">
-        <div className="announcement-bar">
-          IN PAN INDIA DELIVERY 🚚 <span>✦</span> PREPAID ORDERS ONLY{' '}
-          <span>✦</span> FAST DISPATCH FOR QUICK DELIVERY <span>✦</span> Little
-          joys, beautifully wrapped ✦&nbsp;
-        </div>
-        <div className="announcement-bar" aria-hidden="true">
-          IN PAN INDIA DELIVERY 🚚 <span>✦</span> PREPAID ORDERS ONLY{' '}
-          <span>✦</span> FAST DISPATCH FOR QUICK DELIVERY <span>✦</span> Little
-          joys, beautifully wrapped ✦&nbsp;
-        </div>
-        <div className="announcement-bar" aria-hidden="true">
-          IN PAN INDIA DELIVERY 🚚 <span>✦</span> PREPAID ORDERS ONLY{' '}
-          <span>✦</span> FAST DISPATCH FOR QUICK DELIVERY <span>✦</span> Little
-          joys, beautifully wrapped ✦&nbsp;
+      {/* Announcement Ribbon */}
+      <div
+        className="announcement-wrapper"
+        role="region"
+        aria-label="Store delivery and ordering information"
+      >
+        <div className="announcement-track">
+          {[0, 1].map((copy) => (
+            <div
+              className="announcement-sequence"
+              key={copy}
+              aria-hidden={copy === 1}
+            >
+              <span className="announcement-item announcement-item-highlight">
+                <span className="announcement-icon" aria-hidden="true">✦</span>
+                Little joys, beautifully wrapped
+              </span>
+              <span className="announcement-separator" aria-hidden="true">•</span>
+              <span className="announcement-item">
+                Pan-India delivery
+              </span>
+              <span className="announcement-separator" aria-hidden="true">•</span>
+              <span className="announcement-item">
+                Prepaid orders only
+              </span>
+              <span className="announcement-separator" aria-hidden="true">•</span>
+              <span className="announcement-item">
+                Fast dispatch for quick delivery
+              </span>
+              <span className="announcement-separator" aria-hidden="true">✦</span>
+            </div>
+          ))}
         </div>
       </div>
 
