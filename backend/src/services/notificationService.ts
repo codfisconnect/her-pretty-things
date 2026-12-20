@@ -39,6 +39,7 @@ function getTransporter(): Transporter | null {
         host,
         port,
         secure: port === 465,
+        requireTLS: port === 587,
         auth: { user, pass },
       })
       return transporter
