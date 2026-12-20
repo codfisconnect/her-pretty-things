@@ -309,7 +309,7 @@ function ScoopManagement() {
     options: AdminScoopOption[],
   ) => (
     <section className="admin-scoop-section">
-      <div className="admin-scoop-section-header">
+      <div className="admin-scoop-section-header admin-scoop-options-header">
         <div>
           <h2>{title}</h2>
 
