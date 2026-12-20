@@ -120,9 +120,12 @@ export const Navbar: React.FC = () => {
           onClick={() => setIsMenuOpen(false)}
           aria-label="Her Pretty Things Homepage"
         >
-          <span className="brand-mark">
-            <img src={Logo} alt="Her Pretty Things Logo" />
-          </span>
+          <img
+            className="site-brand-logo"
+            src={Logo}
+            alt=""
+            aria-hidden="true"
+          />
           <span>Her Pretty Things</span>
         </Link>
 
