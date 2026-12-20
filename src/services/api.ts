@@ -43,7 +43,7 @@ export async function apiRequest<T>(
   let response: Response
   const isFormData = options?.body instanceof FormData
   const controller = new AbortController()
-  const timeoutId = window.setTimeout(() => controller.abort(), API_TIMEOUT_MS)
+  const timeoutId = setTimeout(() => controller.abort(), API_TIMEOUT_MS)
 
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
@@ -57,7 +57,10 @@ export async function apiRequest<T>(
     })
   } catch (error) {
     const isTimeout =
-      error instanceof DOMException && error.name === 'AbortError'
+      typeof error === 'object' &&
+      error !== null &&
+      'name' in error &&
+      error.name === 'AbortError'
 
     throw new ApiError(
       0,
@@ -66,7 +69,7 @@ export async function apiRequest<T>(
         : 'The backend is unavailable. Please check the server connection and try again.',
     )
   } finally {
-    window.clearTimeout(timeoutId)
+    clearTimeout(timeoutId)
   }
 
   const body: unknown = await response.json().catch(() => null)
