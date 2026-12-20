@@ -11,6 +11,7 @@ import Navbar from './components/Navbar/Navbar'
 import Footer from './components/Footer/Footer'
 import CartDrawer from './components/CartDrawer/CartDrawer'
 import SeasonalCharacterGreeting from './components/SeasonalCharacterGreeting/SeasonalCharacterGreeting'
+import SeasonalStorefrontParticles from './components/SeasonalStorefrontParticles/SeasonalStorefrontParticles'
 
 // Public Store Pages
 import Home from './pages/Home/Home'
@@ -69,6 +70,7 @@ function StoreLayout({ children }: { children: React.ReactNode }) {
       <Footer />
       <CartDrawer />
       <SeasonalCharacterGreeting />
+      <SeasonalStorefrontParticles />
     </>
   )
 }
