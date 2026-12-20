@@ -21,10 +21,13 @@ function Dashboard() {
   const primaryCards = [
     ['Total Revenue', money(data.metrics.revenue), 'bg-revenue'],
     ['Total Orders', data.metrics.totalOrders, ''],
+    ['Pending Payment', data.metrics.pendingPayment, 'text-warning'],
     ['Processing Orders', data.metrics.processing, ''],
+  ]
+
+  const secondaryCards = [
     ['Shipped Orders', data.metrics.shipped, ''],
     ['Delivered Orders', data.metrics.delivered, ''],
-    ['Pending Payment', data.metrics.pendingPayment, ''],
     ['Cancelled Orders', data.metrics.cancelled ?? 0, ''],
     ['Total Products', data.metrics.totalProducts ?? 0, ''],
     ['Low Stock (< 5)', data.metrics.lowStock ?? 0, 'text-warning'],
@@ -37,15 +40,15 @@ function Dashboard() {
     <div className="admin-content">
       <div className="admin-page-heading">
         <div>
-          <p className="admin-kicker">HER PRETTY THINGS OVERVIEW</p>
-          <h2>Admin Dashboard</h2>
+          <h2>Dashboard</h2>
+          <p className="admin-page-description">Store performance and recent activity.</p>
         </div>
         <Link className="admin-outline-button" to="/admin/orders">
           View All Orders
         </Link>
       </div>
 
-      <div className="admin-metric-grid">
+      <div className="admin-metric-grid admin-primary-metrics">
         {primaryCards.map(([label, value, extraClass]) => (
           <div className={`admin-metric ${extraClass}`} key={String(label)}>
             <span>{label}</span>
@@ -54,7 +57,7 @@ function Dashboard() {
         ))}
       </div>
 
-      <section className="admin-panel" style={{ marginTop: '2rem' }}>
+      <section className="admin-panel admin-recent-orders-panel">
         <div className="admin-panel-heading">
           <div>
             <p className="admin-kicker">Latest Orders</p>
@@ -63,6 +66,24 @@ function Dashboard() {
           <Link to="/admin/orders">See all orders →</Link>
         </div>
         <AdminOrderRows orders={data.recentOrders} />
+      </section>
+
+      <section className="admin-secondary-metrics-section">
+        <div className="admin-section-heading">
+          <div>
+            <p className="admin-kicker">Operations</p>
+            <h3>Operational Snapshot</h3>
+          </div>
+        </div>
+
+        <div className="admin-secondary-metric-grid">
+          {secondaryCards.map(([label, value, extraClass]) => (
+            <div className={`admin-secondary-metric ${extraClass}`} key={String(label)}>
+              <span>{label}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   )

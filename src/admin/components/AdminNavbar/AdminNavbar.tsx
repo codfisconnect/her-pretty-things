@@ -19,7 +19,6 @@ function AdminNavbar({ onToggleMobile }: AdminNavbarProps) {
 					</button>
 				)}
 				<div>
-					<p className="admin-kicker">Her Pretty Things</p>
 					<h1>Operations overview</h1>
 				</div>
 			</div>
