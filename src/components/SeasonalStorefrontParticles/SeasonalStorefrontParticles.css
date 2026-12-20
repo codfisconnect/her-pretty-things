@@ -1,0 +1,87 @@
+.seasonal-storefront-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.seasonal-particle {
+  position: absolute;
+  top: -14px;
+  left: var(--particle-left);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: var(--particle-size);
+  line-height: 1;
+  opacity: var(--particle-opacity);
+  filter: blur(var(--particle-blur));
+  animation: seasonalParticleFall var(--particle-duration) linear var(--particle-delay) infinite;
+}
+
+.seasonal-particle-glyph {
+  display: block;
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.72),
+    0 0 8px rgba(232, 141, 160, 0.20);
+  animation: seasonalParticleDrift 4.5s ease-in-out infinite alternate;
+}
+
+.seasonal-particle:nth-child(3n) .seasonal-particle-glyph {
+  color: rgba(248, 216, 221, 0.95);
+}
+
+.seasonal-particle:nth-child(4n) .seasonal-particle-glyph {
+  color: rgba(255, 247, 237, 0.92);
+}
+
+.seasonal-particle:nth-child(5n) .seasonal-particle-glyph {
+  text-shadow:
+    0 0 4px rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(216, 126, 142, 0.18);
+}
+
+@keyframes seasonalParticleFall {
+  0% {
+    top: -14px;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: var(--particle-opacity);
+  }
+
+  85% {
+    opacity: calc(var(--particle-opacity) * 0.9);
+  }
+
+  100% {
+    top: 106vh;
+    opacity: 0;
+  }
+}
+
+@keyframes seasonalParticleDrift {
+  from {
+    transform: translate3d(calc(var(--particle-drift) * -0.35), 0, 0) rotate(-4deg);
+  }
+
+  to {
+    transform: translate3d(var(--particle-drift), 0, 0) rotate(6deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .seasonal-storefront-particles {
+    z-index: 3;
+  }
+
+  .seasonal-particle-glyph {
+    animation-duration: 5.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-storefront-particles {
+    display: none;
+  }
+}
