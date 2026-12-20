@@ -5215,3 +5215,154 @@ body {
     align-items: flex-start;
   }
 }
+
+
+.admin-product-order-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.admin-product-thumb {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid #f0e4e5;
+  background: #fff7f7;
+}
+
+.admin-product-thumb img,
+.admin-product-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-product-thumb-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  color: #a18e91;
+  font-size: 9px;
+  text-align: center;
+}
+
+.admin-product-order-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-product-order-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-product-order-link,
+.admin-product-order-title-row h4 {
+  color: #2f2528;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  margin: 0;
+}
+
+.admin-product-order-link:hover {
+  color: #b65f74;
+  text-decoration: underline;
+}
+
+.admin-product-order-meta {
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}
+
+.admin-product-discount {
+  margin-left: 7px;
+  color: #be185d;
+  font-size: 10px;
+}
+
+.admin-product-view-link {
+  flex: 0 0 auto;
+  color: #a55469;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid #e4d6da;
+  border-radius: 6px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.admin-product-view-link:hover {
+  background: #fff3f5;
+}
+
+.admin-product-id-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.admin-product-id-label {
+  color: #9b898d;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-product-id-row code {
+  max-width: 100%;
+  color: #5c4f53;
+  font-size: 9px;
+  word-break: break-all;
+}
+
+.admin-product-id-empty {
+  color: #9b898d;
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  .admin-product-order-row {
+    gap: 10px;
+  }
+
+  .admin-product-thumb {
+    width: 58px;
+    height: 58px;
+    flex-basis: 58px;
+  }
+
+  .admin-product-order-title-row {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .admin-product-view-link {
+    align-self: flex-start;
+  }
+
+  .admin-product-order-link,
+  .admin-product-order-title-row h4 {
+    font-size: 13px;
+  }
+
+  .admin-product-order-meta {
+    font-size: 10px;
+  }
+
+  .admin-product-id-row {
+    gap: 6px;
+  }
+}
