@@ -22,47 +22,116 @@
 }
 
 /* The outer container that hides the text overflowing off-screen */
+/* Premium storefront announcement ribbon */
 .announcement-wrapper {
-  overflow: hidden;
+  position: relative;
   width: 100%;
+  overflow: hidden;
   display: flex;
+  align-items: center;
+  min-height: 29px;
+  background:
+    radial-gradient(circle at 16% 50%, rgba(255, 255, 255, 0.72) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 50%, rgba(255, 255, 255, 0.48) 0 1px, transparent 2px),
+    linear-gradient(90deg, #f6d5dc 0%, #fff4f5 48%, #f5d7df 100%);
+  background-size: 140px 100%, 180px 100%, 100% 100%;
+  border-bottom: 1px solid rgba(209, 127, 143, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 0 rgba(209, 127, 143, 0.08);
+}
 
+.announcement-wrapper::before,
+.announcement-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.announcement-wrapper::before {
+  left: 0;
+  background: linear-gradient(90deg, #f6d5dc 0%, rgba(246, 213, 220, 0) 100%);
+}
+
+.announcement-wrapper::after {
+  right: 0;
+  background: linear-gradient(270deg, #f5d7df 0%, rgba(245, 215, 223, 0) 100%);
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  animation: announcementMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.announcement-sequence {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  flex: 0 0 auto;
+  padding: 6px 18px;
   white-space: nowrap;
 }
 
-/* The actual ticking elements */
-.announcement-bar {
-  background: #f5d2d8;
-  color: #6f4d53;
-  font-size: 10px;
-  letter-spacing: 0.13em;
-  padding: 4px 20px;
-  text-align: center;
+.announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #6f5359;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
   text-transform: uppercase;
-  display: inline-block;
-  flex-shrink: 0;
-  min-width: 100%;
-  padding-right: 2rem;
-  /* Creates space between the two loops */
-
-  /* Applies the right-to-left animation */
-  animation: flashNews 20s linear infinite;
 }
 
-/* The animation logic shifting the track exactly halfway */
-@keyframes flashNews {
-  0% {
-    transform: translateX(0%);
+.announcement-item-highlight {
+  color: #a84f68;
+}
+
+.announcement-icon {
+  font-size: 9px;
+  color: #cf7088;
+  text-shadow: 0 0 7px rgba(207, 112, 136, 0.24);
+}
+
+.announcement-separator {
+  color: #ca7b8e;
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.74;
+}
+
+@keyframes announcementMarquee {
+  from {
+    transform: translateX(0);
   }
 
-  100% {
-    transform: translateX(-100%);
+  to {
+    transform: translateX(-50%);
   }
 }
 
-.announcement-bar span {
-  color: #cc7184;
-  margin: 0 12px;
+.announcement-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .announcement-sequence[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .nav-wrap {
@@ -1391,7 +1460,22 @@
     width: min(100% - 32px, 500px);
   }
 
-  .announcement-bar {
+  .announcement-wrapper {
+    min-height: 27px;
+  }
+
+  .announcement-sequence {
+    gap: 9px;
+    padding: 6px 14px;
+  }
+
+  .announcement-item {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .announcement-separator,
+  .announcement-icon {
     font-size: 8px;
   }
 
