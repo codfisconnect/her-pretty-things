@@ -10,10 +10,10 @@
   position: absolute;
   top: -14px;
   left: var(--particle-left);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(204, 110, 132, 0.78);
   font-size: var(--particle-size);
   line-height: 1;
-  opacity: var(--particle-opacity);
+  opacity: calc(var(--particle-opacity) + 0.08);
   filter: blur(var(--particle-blur));
   animation: seasonalParticleFall var(--particle-duration) linear var(--particle-delay) infinite;
 }
@@ -21,23 +21,27 @@
 .seasonal-particle-glyph {
   display: block;
   text-shadow:
-    0 0 4px rgba(255, 255, 255, 0.72),
-    0 0 8px rgba(232, 141, 160, 0.20);
+    0 0 2px rgba(255, 250, 248, 0.95),
+    0 0 5px rgba(255, 250, 248, 0.75),
+    0 0 9px rgba(232, 141, 160, 0.36),
+    0 1px 3px rgba(82, 50, 58, 0.34);
   animation: seasonalParticleDrift 4.5s ease-in-out infinite alternate;
 }
 
 .seasonal-particle:nth-child(3n) .seasonal-particle-glyph {
-  color: rgba(248, 216, 221, 0.95);
+  color: rgba(214, 118, 139, 0.84);
 }
 
 .seasonal-particle:nth-child(4n) .seasonal-particle-glyph {
-  color: rgba(255, 247, 237, 0.92);
+  color: rgba(198, 145, 92, 0.72);
 }
 
 .seasonal-particle:nth-child(5n) .seasonal-particle-glyph {
   text-shadow:
-    0 0 4px rgba(255, 255, 255, 0.8),
-    0 0 10px rgba(216, 126, 142, 0.18);
+    0 0 2px rgba(255, 250, 248, 0.95),
+    0 0 6px rgba(255, 240, 244, 0.80),
+    0 0 11px rgba(216, 126, 142, 0.34),
+    0 1px 3px rgba(68, 42, 50, 0.38);
 }
 
 @keyframes seasonalParticleFall {
