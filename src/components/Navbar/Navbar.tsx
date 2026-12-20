@@ -66,8 +66,10 @@ export const Navbar: React.FC = () => {
     return () => window.clearTimeout(timer)
   }, [searchQuery])
 
-  // Debounced/filtered search results
-
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    searchInputRef.current?.focus()
+  }
 
   const handleCartClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -215,16 +217,18 @@ export const Navbar: React.FC = () => {
       {/* Global Search Overlay Panel */}
       {isSearchOpen && (
         <div className="search-panel container" role="search">
-          <div className="search-input-wrapper">
-            <Search size={18} className="search-bar-icon" />
+          <form className="search-input-wrapper" onSubmit={handleSearchSubmit}>
+            <Search size={17} className="search-bar-icon" aria-hidden="true" />
             <input
               ref={searchInputRef}
-              type="text"
+              type="search"
+              inputMode="search"
               placeholder="Search jewellery, scoops, kawaii gifts..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              style={{ fontSize: '16px' }} /* Safari Zoom Prevention */
+              style={{ fontSize: '16px' }}
               autoComplete="off"
+              aria-label="Search products"
             />
             {searchQuery && (
               <button
@@ -233,10 +237,18 @@ export const Navbar: React.FC = () => {
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear search input"
               >
-                <X size={16} />
+                <X size={14} />
               </button>
             )}
-          </div>
+            <button
+              type="submit"
+              className="search-submit-btn"
+              aria-label="Search"
+            >
+              <Search size={15} aria-hidden="true" />
+              <span>Search</span>
+            </button>
+          </form>
 
           {/* Instant Search Results */}
           {searchQuery.trim() && (
