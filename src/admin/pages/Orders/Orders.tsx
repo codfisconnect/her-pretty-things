@@ -16,6 +16,32 @@ const STATUS_FILTERS = [
   { id: 'FAILED', label: 'Failed' },
 ] as const
 
+function formatCustomerEmail(email?: string | null, fallback?: string | null) {
+  const candidates = [email, fallback]
+    .map((value) => value?.trim() || '')
+    .filter(Boolean)
+
+  const validCandidate = candidates.find((value) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value),
+  ) || ''
+
+  if (!validCandidate) return candidates[0] || 'Email unavailable'
+
+  const repeatedDomain = validCandidate.match(
+    /^(.+)@([a-z0-9.-]+\.[a-z]{2,})(?:@\2)+$/i,
+  )
+
+  return repeatedDomain ? `${repeatedDomain[1]}@${repeatedDomain[2]}` : validCandidate
+}
+
+function formatOrderDate(value: string) {
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  })
+}
+
 export function Orders() {
   const [orders, setOrders] = useState<AdminOrder[] | null>(null)
   const [loading, setLoading] = useState(true)
@@ -109,8 +135,8 @@ export function Orders() {
             }}
           />
           <input
-            type="text"
-            placeholder="Search by Order ID, Customer Name, Email, or Phone..."
+            type="search"
+            placeholder="Search orders, customers, email or phone"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             style={{
@@ -145,15 +171,7 @@ export function Orders() {
         </div>
 
         {/* Filter Chips */}
-        <div
-          style={{
-            display: 'flex',
-            gap: '0.5rem',
-            overflowX: 'auto',
-            paddingBottom: '0.4rem',
-            WebkitOverflowScrolling: 'touch',
-          }}
-        >
+        <div className="admin-order-filters">
           {STATUS_FILTERS.map((f) => {
             const isActive = activeFilter === f.id
             return (
@@ -161,18 +179,7 @@ export function Orders() {
                 key={f.id}
                 type="button"
                 onClick={() => handleFilterClick(f.id)}
-                style={{
-                  padding: '0.4rem 0.9rem',
-                  borderRadius: '999px',
-                  border: isActive ? '1.5px solid #db2777' : '1px solid #e5d7df',
-                  background: isActive ? '#fdf2f8' : '#ffffff',
-                  color: isActive ? '#db2777' : '#574850',
-                  fontWeight: isActive ? 700 : 500,
-                  fontSize: '0.82rem',
-                  whiteSpace: 'nowrap',
-                  cursor: 'pointer',
-                  transition: 'all 0.15s ease',
-                }}
+                className={`admin-order-filter-chip ${isActive ? 'is-active' : ''}`}
               >
                 {f.label}
               </button>
@@ -203,34 +210,36 @@ export function Orders() {
               const isByob = (order.items || []).some((item: any) => item.isByob)
               const isScoop = (order.items || []).some((item: any) => item.isCustomizedScoop)
 
+              const customerEmail = formatCustomerEmail(
+                order.customer.email,
+                order.address?.email,
+              )
+
               return (
                 <Link
                   className={`admin-table-row ${order.paymentStatus === 'PAID' ? 'has-paid-payment' : ''}`}
                   to={`/admin/orders/${order.id}`}
                   key={order.id}
                 >
-                  <span>
-                    <strong>{order.customer.name}</strong>
-                    <small>{order.customer.email}</small>
+                  <span className="admin-order-cell admin-order-customer">
+                    <strong>{order.customer.name || 'Customer'}</strong>
+                    <small title={customerEmail}>{customerEmail}</small>
                     {order.customer.phone && <small>{order.customer.phone}</small>}
                   </span>
 
-                  <span>
+                  <span className="admin-order-cell admin-order-number">
                     <strong>{order.orderNumber || order.id}</strong>
-                    <small>{new Date(order.createdAt).toLocaleDateString('en-IN')}</small>
-                    {isByob && (
-                      <span style={{ fontSize: '0.72rem', color: '#be185d', fontWeight: 600 }}>
-                        🎁 BYOB Box
-                      </span>
-                    )}
-                    {isScoop && (
-                      <span style={{ fontSize: '0.72rem', color: '#db2777', fontWeight: 600 }}>
-                        🍨 Mystery Scoop
+                    <small>{formatOrderDate(order.createdAt)}</small>
+                    {(isByob || isScoop) && (
+                      <span className="admin-order-item-label">
+                        {isByob ? '🎁 BYOB Box' : '🍨 Mystery Scoop'}
                       </span>
                     )}
                   </span>
 
-                  <strong>₹{order.totalAmount.toLocaleString('en-IN')}</strong>
+                  <strong className="admin-order-total">
+                    ₹{order.totalAmount.toLocaleString('en-IN')}
+                  </strong>
 
                   <span
                     className={`admin-status admin-order-payment-status status-${order.paymentStatus.toLowerCase()}`}
@@ -238,8 +247,8 @@ export function Orders() {
                     {order.paymentStatus}
                   </span>
 
-                  <span className={`admin-status status-${order.orderStatus.toLowerCase()}`}>
-                    {order.orderStatus.replace('_', ' ')}
+                  <span className={`admin-status admin-order-status status-${order.orderStatus.toLowerCase()}`}>
+                    {order.orderStatus.replace(/_/g, ' ')}
                   </span>
                 </Link>
               )
