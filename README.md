@@ -10,3 +10,5 @@ Her Pretty Things is a React e-commerce storefront for cute, feminine, and Kawai
 - Payments: Razorpay
 
 The backend, database, authentication, payments, and admin features are scaffolded only and will be implemented later.
+
+<!-- Deployment verification marker: 2026-12-22 -->
