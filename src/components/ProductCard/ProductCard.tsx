@@ -154,7 +154,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
             </button>
           ) : cartItem ? (
             <div
-              className="cart-quantity-control"
+              className="product-card-quantity-control"
               role="group"
               aria-label={`${product.name} quantity in cart: ${cartQuantity}`}
               onClick={(e) => {
@@ -164,18 +164,18 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
             >
               <button
                 type="button"
-                className="cart-quantity-button"
+                className="product-card-quantity-button"
                 onClick={handleDecreaseQuantity}
                 aria-label={cartQuantity === 1 ? `Remove ${product.name} from cart` : `Decrease ${product.name} quantity`}
               >
                 −
               </button>
-              <span className="cart-quantity-value" aria-live="polite">
+              <span className="product-card-quantity-value" aria-live="polite">
                 {cartQuantity}
               </span>
               <button
                 type="button"
-                className="cart-quantity-button"
+                className="product-card-quantity-button"
                 onClick={handleIncreaseQuantity}
                 disabled={cartQuantity >= product.stock}
                 aria-label={`Increase ${product.name} quantity`}
