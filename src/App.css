@@ -3898,8 +3898,129 @@
   padding: 15px 13px;
 }
 
-.admin-table-row:hover {
-  background: #fff8f7;
+.admin-order-cell {
+  min-width: 0;
+}
+
+.admin-order-customer small,
+.admin-order-number small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-order-item-label {
+  color: #db2777;
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.admin-order-total {
+  white-space: nowrap;
+}
+
+.admin-order-payment-status,
+.admin-order-status {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.admin-order-payment-status.status-paid {
+  background: #effcf4;
+  border-color: #b8efcb;
+  color: #3f7f51;
+}
+
+.admin-order-payment-status.status-pending {
+  background: #fff8ed;
+  border-color: #f5d7a5;
+  color: #9b641e;
+}
+
+.admin-order-payment-status.status-failed {
+  background: #fff2f3;
+  border-color: #f6c7cd;
+  color: #a9515f;
+}
+
+.admin-order-payment-status.status-refunded {
+  background: #f7f4fb;
+  border-color: #ddd2ed;
+  color: #735a8d;
+}
+
+.admin-order-status.status-processing {
+  background: #fff7ef;
+  border-color: #f1d1ae;
+  color: #a36e42;
+}
+
+.admin-order-status.status-shipped {
+  background: #eff8fb;
+  border-color: #c6e3eb;
+  color: #5c8492;
+}
+
+.admin-order-status.status-delivered {
+  background: #effaf3;
+  border-color: #c6e8d0;
+  color: #55906a;
+}
+
+.admin-order-status.status-pending_payment {
+  background: #fff8ed;
+  border-color: #f5d7a5;
+  color: #9b641e;
+}
+
+.admin-order-status.status-cancelled,
+.admin-order-status.status-refunded {
+  background: #fff2f3;
+  border-color: #f6c7cd;
+  color: #a9515f;
+}
+
+.admin-order-filters {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0 1px 0.35rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-order-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.admin-order-filter-chip {
+  background: #fff;
+  border: 1px solid #e5d7df;
+  border-radius: 999px;
+  color: #574850;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.admin-order-filter-chip.is-active {
+  background: #fdf2f8;
+  border-color: #db2777;
+  border-width: 1.5px;
+  color: #db2777;
+  font-weight: 700;
 }
 
 .admin-mobile-recent {
@@ -4155,26 +4276,49 @@
   }
 
   .admin-table-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "customer total"
+      "customer payment"
+      "order status";
+    gap: 10px 14px;
   }
 
-  .admin-table-row> :nth-child(2) {
-    order: 4;
-    width: 100%;
+  .admin-table-row > :nth-child(1) {
+    grid-area: customer;
   }
 
-  .admin-table-row> :nth-child(3) {
-    order: 2;
+  .admin-table-row > :nth-child(2) {
+    grid-area: order;
+    min-width: 0;
   }
 
-  .admin-table-row> :nth-child(4) {
-    order: 3;
+  .admin-table-row > :nth-child(3) {
+    grid-area: total;
+    align-self: start;
+    text-align: right;
   }
 
-  .admin-table-row> :nth-child(5) {
-    order: 5;
+  .admin-table-row > :nth-child(4) {
+    grid-area: payment;
+    justify-self: end;
+  }
+
+  .admin-table-row > :nth-child(5) {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .admin-order-customer strong,
+  .admin-order-number strong {
+    font-size: 13px;
+  }
+
+  .admin-order-customer small,
+  .admin-order-number small {
+    font-size: 10.5px;
+    margin-top: 5px;
   }
 }
 
@@ -4293,7 +4437,23 @@
   }
 
   .admin-panel {
-    padding: 17px;
+    padding: 14px 12px;
+  }
+
+  .admin-order-filters {
+    margin-right: -2px;
+  }
+
+  .admin-order-filter-chip {
+    font-size: 11px;
+    padding: 8px 13px;
+  }
+
+  .admin-order-payment-status,
+  .admin-order-status {
+    min-height: 28px;
+    padding: 5px 11px;
+    font-size: 9px;
   }
 
   .admin-detail-grid {
