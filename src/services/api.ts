@@ -1,15 +1,17 @@
-const DEFAULT_PRODUCTION_API_BASE_URL =
-  'https://her-pretty-things.onrender.com/api'
+// Production API calls must stay same-origin (/api is rewritten to the
+// Render backend in vercel.json). Calling onrender.com directly makes the
+// customer/admin session cookie third-party, which iOS Safari blocks —
+// login appears to succeed, then every authenticated request returns 401.
+const DEFAULT_PRODUCTION_API_BASE_URL = '/api'
 
 function resolveApiBaseUrl() {
-  const configured = import.meta.env.VITE_API_BASE_URL?.trim()
-  if (configured) return configured.replace(/\/$/, '')
-
   if (
     typeof window !== 'undefined' &&
     ['localhost', '127.0.0.1'].includes(window.location.hostname)
   ) {
     // Same hostname as the page so the session cookie is same-site in dev.
+    const configured = import.meta.env.VITE_API_BASE_URL?.trim()
+    if (configured) return configured.replace(/\/$/, '')
     return `http://${window.location.hostname}:4000/api`
   }
 
