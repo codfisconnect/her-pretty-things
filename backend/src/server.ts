@@ -21,29 +21,37 @@ import pincodeRoutes from './routes/pincodeRoutes.js'
 const app = express()
 const port = Number(process.env.PORT ?? 4000)
 
-const allowedOrigins = [
-  process.env.FRONTEND_URL,
-  'http://localhost:5173',
-  'http://localhost:3000',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.1:3000',
-  'https://her-pretty-things.vercel.app',
-].filter(Boolean) as string[]
+// CORS is credentialed (customer/admin session cookies), so origins are an
+// explicit allowlist: the production frontend, any FRONTEND_URL entries
+// (comma-separated), this project's Vercel preview deployments, and local
+// development. Other origins simply get no CORS headers.
+const allowedOrigins = new Set(
+  [
+    ...(process.env.FRONTEND_URL ?? '').split(',').map((o) => o.trim()),
+    'https://her-pretty-things.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:3000',
+  ].filter(Boolean),
+)
+
+// Vercel preview URLs for this project only, e.g.
+// https://her-pretty-things-git-fix-xyz.vercel.app
+const previewOriginPattern =
+  /^https:\/\/her-pretty-things(-[a-z0-9-]+)?\.vercel\.app$/
+
+app.set('trust proxy', 1)
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, or server-to-server)
+      // No Origin header: webhooks, curl, server-to-server.
       if (!origin) return callback(null, true)
-      if (
-        allowedOrigins.includes(origin) ||
-        origin.includes('localhost') ||
-        origin.includes('127.0.0.1') ||
-        origin.endsWith('.vercel.app')
-      ) {
+      if (allowedOrigins.has(origin) || previewOriginPattern.test(origin)) {
         return callback(null, true)
       }
-      return callback(null, true) // Permissive in dev for convenience
+      return callback(null, false)
     },
     credentials: true,
   }),

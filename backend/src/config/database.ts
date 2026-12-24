@@ -247,6 +247,19 @@ const devDatabase = {
   },
 
   order: {
+    async findFirst(args?: any) {
+      let list = [...devStore.orders]
+      const startsWith = args?.where?.orderNumber?.startsWith
+      if (startsWith) {
+        list = list.filter((o: any) => o.orderNumber?.startsWith(startsWith))
+      }
+      if (args?.orderBy?.orderNumber === 'desc') {
+        list.sort((a: any, b: any) =>
+          String(b.orderNumber || '').localeCompare(String(a.orderNumber || '')),
+        )
+      }
+      return list[0] || null
+    },
     async findUnique(args: any) {
       const order = devStore.orders.find((o) => o.id === args.where.id || (args.where.razorpayPaymentId && o.razorpayPaymentId === args.where.razorpayPaymentId))
       return order || null
@@ -268,6 +281,7 @@ const devDatabase = {
       const id = `order-${Date.now()}`
       const newOrder: any = {
         id,
+        orderNumber: args.data.orderNumber || null,
         userId: args.data.userId || null,
         cartId: args.data.cartId || null,
         addressId: args.data.addressId,
@@ -751,7 +765,9 @@ export function getDatabase(): any {
 }
 
 export async function isDatabaseConnected(): Promise<boolean> {
-  if (useDevFallback) return false
+  // Dev-store mode is a functioning local database; report healthy so
+  // local/preview health checks are meaningful. Production never uses it.
+  if (useDevFallback) return process.env.NODE_ENV !== 'production'
   if (!realPrisma) return false
   try {
     await realPrisma.$queryRaw`SELECT 1`

@@ -10,15 +10,31 @@ function isRazorpayConfigured(): boolean {
   return Boolean(keyId && keyId.trim().length > 0 && keySecret && keySecret.trim().length > 0)
 }
 
+/**
+ * Mock payments exist only for local development and only when explicitly
+ * enabled. In production they are always off, even if the env var is set,
+ * so a crafted pay_mock_* id can never mark a real order as paid.
+ */
+export function isMockPaymentAllowed(): boolean {
+  return (
+    process.env.ALLOW_MOCK_PAYMENTS === 'true' &&
+    process.env.NODE_ENV !== 'production'
+  )
+}
+
+function paymentsNotConfigured(): HttpError {
+  return new HttpError(
+    503,
+    'Online payment is not available right now. Please try again later or contact the store.',
+  )
+}
+
 function getRazorpayClient() {
   const keyId = process.env.RAZORPAY_KEY_ID
   const keySecret = process.env.RAZORPAY_KEY_SECRET
 
   if (!keyId || !keySecret) {
-    throw new HttpError(
-      500,
-      'Razorpay credentials are not configured on the backend.',
-    )
+    throw paymentsNotConfigured()
   }
 
   return {
@@ -47,8 +63,9 @@ export async function createPayment(orderId: string) {
 
   const expectedAmount = order.totalAmount * 100
 
-  // If Razorpay is not configured (e.g. initial setup / development), provide safe mock payment flow
   if (!isRazorpayConfigured()) {
+    if (!isMockPaymentAllowed()) throw paymentsNotConfigured()
+    // Local development only (ALLOW_MOCK_PAYMENTS=true, never production).
     const mockOrderId = `order_mock_${order.id}`
     await database.order.update({
       where: { id: order.id },
@@ -126,8 +143,13 @@ export async function verifyPayment(
 
   if (!order) throw new HttpError(404, 'Order not found.')
 
-  // If in mock development mode
-  if (!isRazorpayConfigured() || razorpayPaymentId.startsWith('pay_mock_')) {
+  if (!isRazorpayConfigured()) {
+    if (!isMockPaymentAllowed()) throw paymentsNotConfigured()
+  }
+
+  // Mock verification is a local-development path only. A pay_mock_* id in
+  // production falls through to real signature verification and fails there.
+  if (isMockPaymentAllowed() && razorpayPaymentId.startsWith('pay_mock_')) {
     const updated = await database.order.update({
       where: { id: orderId },
       data: {
@@ -153,6 +175,10 @@ export async function verifyPayment(
 
   const keySecret = process.env.RAZORPAY_KEY_SECRET!
   const serverRazorpayOrderId = order.razorpayOrderId
+
+  if (!serverRazorpayOrderId || razorpayOrderId !== serverRazorpayOrderId) {
+    throw new HttpError(400, 'Payment does not belong to this order.')
+  }
 
   const expectedSignature = crypto
     .createHmac('sha256', keySecret)
@@ -246,7 +272,12 @@ export async function handleWebhook(body: Buffer, signatureHeader: string | stri
   if (!signature) throw new HttpError(400, 'Missing webhook signature.')
 
   const expectedSignature = crypto.createHmac('sha256', secret).update(body).digest('hex')
-  if (signature !== expectedSignature) {
+  const signatureBuffer = Buffer.from(signature)
+  const expectedBuffer = Buffer.from(expectedSignature)
+  if (
+    signatureBuffer.length !== expectedBuffer.length ||
+    !crypto.timingSafeEqual(signatureBuffer, expectedBuffer)
+  ) {
     throw new HttpError(400, 'Invalid webhook signature.')
   }
 
@@ -297,7 +328,7 @@ export async function refundPayment(orderId: string) {
   if (!isRazorpayConfigured()) return
   const database = getDatabase()
   const order = await database.order.findUnique({ where: { id: orderId } })
-  if (order?.razorpayPaymentId) {
+  if (order?.razorpayPaymentId && !order.razorpayPaymentId.startsWith('pay_mock_')) {
     const { client } = getRazorpayClient()
     try {
       const refundResult = await client.payments.refund(order.razorpayPaymentId, {

@@ -6,6 +6,15 @@ import {
   handleWebhook as handleRazorpayWebhook,
 } from '../services/paymentService.js'
 import { HttpError } from '../middleware/errorHandler.js'
+import { hasOrderAccess } from '../middleware/customerAuth.js'
+import { getOrder } from '../services/orderService.js'
+
+async function requireOrderAccess(request: Request, orderId: string): Promise<void> {
+  const order = await getOrder(orderId)
+  if (!hasOrderAccess(request, order)) {
+    throw new HttpError(404, 'Order not found.')
+  }
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -36,7 +45,9 @@ function readString(body: unknown, name: string): string {
 }
 
 export async function createPayment(request: Request, response: Response) {
-  const result = await createRazorpayPayment(readOrderId(request.body))
+  const orderId = readOrderId(request.body)
+  await requireOrderAccess(request, orderId)
+  const result = await createRazorpayPayment(orderId)
 
   response.json({
     success: true,
@@ -50,6 +61,7 @@ export async function verifyPayment(request: Request, response: Response) {
   const razorpayPaymentId = readString(request.body, 'razorpayPaymentId')
   const razorpaySignature = readString(request.body, 'razorpaySignature')
 
+  await requireOrderAccess(request, orderId)
   const result = await verifyRazorpayPayment(
     orderId,
     razorpayOrderId,
@@ -64,7 +76,9 @@ export async function verifyPayment(request: Request, response: Response) {
 }
 
 export async function cancelPayment(request: Request, response: Response) {
-  const result = await cancelRazorpayPayment(readOrderId(request.body))
+  const orderId = readOrderId(request.body)
+  await requireOrderAccess(request, orderId)
+  const result = await cancelRazorpayPayment(orderId)
 
   response.json({
     success: true,

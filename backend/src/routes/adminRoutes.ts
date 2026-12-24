@@ -35,6 +35,7 @@ import {
 } from '../controllers/adminController.js'
 
 import { requireAdmin } from '../middleware/adminAuth.js'
+import { rateLimit } from '../middleware/rateLimit.js'
 import { HttpError } from '../middleware/errorHandler.js'
 import { uploadProductImage } from '../services/cloudinaryService.js'
 
@@ -48,7 +49,11 @@ const upload = multer({
 const adminRoutes = Router()
 
 // Authentication & Session
-adminRoutes.post('/login', adminLogin)
+adminRoutes.post(
+  '/login',
+  rateLimit({ name: 'admin-login', max: 20, windowMs: 15 * 60 * 1000 }),
+  adminLogin,
+)
 adminRoutes.post('/logout', requireAdmin, adminLogout)
 adminRoutes.get('/session', adminSession)
 adminRoutes.get('/dashboard', requireAdmin, dashboard)

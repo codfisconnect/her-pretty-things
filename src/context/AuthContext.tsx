@@ -6,6 +6,7 @@ import {
   registerCustomerApi,
   getCustomerProfileApi,
   updateCustomerProfileApi,
+  logoutCustomerApi,
   type CustomerUser,
 } from '../services/authService'
 import { syncMergeWishlist, getLocalWishlist } from '../services/wishlistService'
@@ -28,15 +29,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(false)
 
   const refreshUser = useCallback(async () => {
-    const current = getStoredUser()
-    if (!current?.id) return
+    if (!getStoredUser()?.id) return
     setLoading(true)
     try {
-      const refreshed = await getCustomerProfileApi(current.id)
+      const refreshed = await getCustomerProfileApi()
       setUser(refreshed)
       saveStoredUser(refreshed)
-    } catch {
-      // Retain stored user if offline
+    } catch (err: any) {
+      // Session expired/invalid: drop the cached user so the UI does not
+      // claim to be signed in. Network errors keep the cached profile.
+      if (err?.status === 401 || err?.status === 404) {
+        setUser(null)
+        saveStoredUser(null)
+      }
     } finally {
       setLoading(false)
     }
@@ -77,11 +82,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = useCallback(() => {
     setUser(null)
     saveStoredUser(null)
+    void logoutCustomerApi()
   }, [])
 
   const updateProfile = useCallback(async (data: { name?: string; phone?: string }) => {
     if (!user) throw new Error('Not logged in')
-    const updated = await updateCustomerProfileApi(user.id, data)
+    const updated = await updateCustomerProfileApi(data)
     setUser(updated)
     saveStoredUser(updated)
     return updated

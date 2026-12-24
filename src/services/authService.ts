@@ -47,23 +47,29 @@ export async function loginCustomerApi(data: { email: string; password: string }
   return result
 }
 
-export async function getCustomerProfileApi(userId: string) {
-  const result = await apiRequest<CustomerUser>(`/auth/profile?userId=${encodeURIComponent(userId)}`)
+export async function getCustomerProfileApi() {
+  // Identity comes from the httpOnly session cookie, never a supplied id.
+  const result = await apiRequest<CustomerUser>('/auth/profile')
   saveStoredUser(result)
   return result
 }
 
-export async function updateCustomerProfileApi(userId: string, data: { name?: string; phone?: string }) {
+export async function updateCustomerProfileApi(data: { name?: string; phone?: string }) {
   const result = await apiRequest<CustomerUser>('/auth/profile', {
     method: 'PUT',
-    body: JSON.stringify({ userId, ...data }),
+    body: JSON.stringify(data),
   })
   saveStoredUser(result)
   return result
 }
 
+export async function logoutCustomerApi() {
+  await apiRequest('/auth/logout', { method: 'POST' }).catch(() => undefined)
+  saveStoredUser(null)
+}
+
 export async function forgotPasswordApi(email: string) {
-  return await apiRequest<{ success: boolean; message: string; token?: string }>('/auth/forgot-password', {
+  return await apiRequest<{ success: boolean; message: string }>('/auth/forgot-password', {
     method: 'POST',
     body: JSON.stringify({ email }),
   })

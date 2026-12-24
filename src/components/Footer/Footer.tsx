@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, Camera } from 'lucide-react'
-import Logo from '../../../public/images/Logo/HPTlog.webp'
+import Logo from '../../../public/images/Logo/HPTlog-small.webp'
 import { fetchBusinessInfoApi, type BusinessInfo } from '../../services/businessService'
 
 export const Footer: React.FC = () => {
@@ -77,6 +77,16 @@ export const Footer: React.FC = () => {
             <Link to="/kawaii">Kawaii</Link>
             <Link to="/byob">Build Your Own Box</Link>
             <Link to="/play">Pretty Play</Link>
+          </div>
+
+          {/* Account Column */}
+          <div className="footer-column">
+            <h3>Account</h3>
+            <Link to="/login">Customer Login</Link>
+            <Link to="/register">Create Account</Link>
+            <Link to="/profile">My Dashboard</Link>
+            <Link to="/orders">My Orders</Link>
+            <Link to="/admin/login">Admin Login</Link>
           </div>
 
           {/* Help Column */}

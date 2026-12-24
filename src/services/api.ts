@@ -9,13 +9,14 @@ function resolveApiBaseUrl() {
     typeof window !== 'undefined' &&
     ['localhost', '127.0.0.1'].includes(window.location.hostname)
   ) {
-    return 'http://localhost:4000/api'
+    // Same hostname as the page so the session cookie is same-site in dev.
+    return `http://${window.location.hostname}:4000/api`
   }
 
   return DEFAULT_PRODUCTION_API_BASE_URL
 }
 
-const API_BASE_URL = resolveApiBaseUrl()
+export const API_BASE_URL = resolveApiBaseUrl()
 const API_TIMEOUT_MS = 15000
 
 export class ApiError extends Error {

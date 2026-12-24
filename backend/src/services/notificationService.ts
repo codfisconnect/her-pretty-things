@@ -80,6 +80,44 @@ export function getEmailFrom(): string {
   return '"Her Pretty Things" <orders@herprettythings.com>'
 }
 
+/**
+ * Password-reset email. Deliberately does NOT use the notification
+ * dispatcher above: that path logs the message body when SMTP is not
+ * configured, and a reset link must never end up in server logs.
+ * Returns false (and logs only that email is unconfigured) when SMTP
+ * env vars (SMTP_HOST/SMTP_USER/SMTP_PASS) are missing.
+ */
+export async function sendPasswordResetEmail(
+  recipient: string,
+  resetUrl: string,
+): Promise<boolean> {
+  const mailer = getTransporter()
+  if (!mailer) {
+    console.warn(
+      '[NotificationService] SMTP is not configured; password reset email not sent.',
+    )
+    return false
+  }
+  await mailer.sendMail({
+    from: getEmailFrom(),
+    to: recipient,
+    subject: 'Reset your Her Pretty Things password',
+    text: [
+      'We received a request to reset your Her Pretty Things password.',
+      '',
+      `Reset it here (link valid for 1 hour): ${resetUrl}`,
+      '',
+      'If you did not ask for this, you can ignore this email.',
+    ].join('\n'),
+    html: [
+      '<p>We received a request to reset your Her Pretty Things password.</p>',
+      `<p><a href="${resetUrl}">Reset your password</a> (link valid for 1 hour).</p>`,
+      '<p>If you did not ask for this, you can ignore this email.</p>',
+    ].join(''),
+  })
+  return true
+}
+
 async function sendNotificationToRecipient(
   options: SendNotificationOptions,
   recipient: string,

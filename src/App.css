@@ -6179,3 +6179,80 @@ body {
     font-size: 9.8px;
   }
 }
+
+/* Visible account login in navbar */
+.nav-login-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding-left: 10px;
+  padding-right: 10px;
+  text-decoration: none;
+}
+.nav-login-label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 650px) {
+  .nav-login-label { display: none; }
+  .nav-login-button { padding-left: 7px; padding-right: 7px; }
+}
+
+/* Product gallery image fix: the main image previously had a fixed
+   430px/560px height inside a square, overflow-hidden box, so on mobile
+   most of the photo was cropped away leaving a tall empty white area.
+   The image now fills its frame and the whole product stays visible. */
+.product-details-main-image {
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+  background: #fffaf9;
+}
+.product-details-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.product-details-thumbnail img {
+  object-fit: cover;
+}
+@media (max-width: 650px) {
+  .product-details-main-image {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+  }
+  .product-details-main-image img {
+    height: 100%;
+  }
+  /* Hero: keep the photo visible under the copy instead of washing it
+     out to near-white at the bottom. */
+  .hero-grid::after {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 248, 0) 0%,
+      rgba(255, 250, 248, 0.05) 45%,
+      rgba(255, 250, 248, 0.55) 78%,
+      rgba(255, 250, 248, 0.88) 100%
+    );
+  }
+}
+
+/* Admin loading skeleton (replaces blank Loading… area) */
+.admin-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.admin-skeleton-card {
+  height: 110px;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #fdf2f8 40%, #fce7f3 50%, #fdf2f8 60%);
+  background-size: 200% 100%;
+  animation: admin-skeleton-shimmer 1.4s infinite;
+}
+@keyframes admin-skeleton-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-skeleton-card { animation: none; }
+}

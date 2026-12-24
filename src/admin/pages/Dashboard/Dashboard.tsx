@@ -115,9 +115,19 @@ export function AdminOrderRows({ orders }: { orders: AdminDashboard['recentOrder
 }
 
 export function AdminState({ message }: { message: string }) {
+  const isLoading = message.toLowerCase().startsWith('loading')
   return (
     <div className="admin-content">
-      <div className="admin-state">{message}</div>
+      <div className="admin-state" role="status" aria-live="polite">
+        {message}
+      </div>
+      {isLoading && (
+        <div className="admin-skeleton-grid" aria-hidden="true">
+          {[0, 1, 2, 3].map((i) => (
+            <div className="admin-skeleton-card" key={i} />
+          ))}
+        </div>
+      )}
     </div>
   )
 }

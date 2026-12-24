@@ -27,6 +27,8 @@ function Products() {
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState("");
   const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
+  const [search, setSearch] = useState("");
+  const [stockFilter, setStockFilter] = useState<"all" | "low" | "out">("all");
 
   const toggleCategoryExpand = (key: string) => {
     setExpandedCategories((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -92,25 +94,55 @@ function Products() {
         </Link>
       </div>
 
+      <div className="products-admin-tools">
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search products by name or SKU…"
+          aria-label="Search products"
+          className="products-admin-search"
+        />
+        <select
+          value={stockFilter}
+          onChange={(e) => setStockFilter(e.target.value as typeof stockFilter)}
+          aria-label="Filter by stock"
+          className="products-admin-stock-filter"
+        >
+          <option value="all">All stock</option>
+          <option value="low">Low stock (&lt; 5)</option>
+          <option value="out">Out of stock</option>
+        </select>
+      </div>
+
       <div className="product-category-sections">
         {categories.map((category) => {
           const isScoopCat = category.key === "scoops";
+          const visiblePool = products.filter((product) => {
+            const matchesSearch =
+              !search.trim() ||
+              product.name.toLowerCase().includes(search.trim().toLowerCase()) ||
+              (product.sku || "").toLowerCase().includes(search.trim().toLowerCase());
+            const matchesStock =
+              stockFilter === "all" ||
+              (stockFilter === "low" && product.stock > 0 && product.stock < 5) ||
+              (stockFilter === "out" && product.stock === 0);
+            return matchesSearch && matchesStock;
+          });
           const categoryProducts = isScoopCat
-            ? products.filter(
+            ? visiblePool.filter(
                 (p) =>
                   p.category.toLowerCase() === "scoop" ||
                   p.category.toLowerCase() === "scoops"
               )
-            : products.filter(
+            : visiblePool.filter(
                 (product) =>
                   product.category.toLowerCase() === category.key
               );
 
           const isExpanded = Boolean(expandedCategories[category.key]);
-          const visibleProducts = isExpanded ? categoryProducts : categoryProducts.slice(0, 2);
-          const totalCount = isScoopCat
-            ? (scoopConfig ? 1 : 0) + categoryProducts.length
-            : categoryProducts.length;
+          const visibleProducts = isExpanded || search.trim() || stockFilter !== "all" ? categoryProducts : categoryProducts.slice(0, 2);
+          const totalCount = categoryProducts.length;
 
           return (
             <section

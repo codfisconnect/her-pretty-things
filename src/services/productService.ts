@@ -1,7 +1,5 @@
 import type { Product } from '../types/product'
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:4000/api'
+import { API_BASE_URL } from './api'
 
 export async function getProducts(
   category?: string,

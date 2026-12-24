@@ -1,4 +1,5 @@
 import { apiRequest } from './api'
+import { orderAccessHeaders } from './orderService'
 
 export interface CreatePaymentResponse {
   orderId: string
@@ -6,6 +7,8 @@ export interface CreatePaymentResponse {
   amount: number
   currency: string
   keyId: string
+  // True only for the local-development mock flow; never in production.
+  isMock?: boolean
 }
 
 export interface VerifyPaymentRequest {
@@ -31,6 +34,7 @@ export interface CancelPaymentResponse {
 export function createPayment(orderId: string) {
   return apiRequest<CreatePaymentResponse>('/payments/create', {
     method: 'POST',
+    headers: orderAccessHeaders(orderId),
     body: JSON.stringify({ orderId }),
   })
 }
@@ -38,6 +42,7 @@ export function createPayment(orderId: string) {
 export function verifyPayment(request: VerifyPaymentRequest) {
   return apiRequest<VerifyPaymentResponse>('/payments/verify', {
     method: 'POST',
+    headers: orderAccessHeaders(request.orderId),
     body: JSON.stringify(request),
   })
 }
@@ -45,6 +50,7 @@ export function verifyPayment(request: VerifyPaymentRequest) {
 export function cancelPayment(orderId: string) {
   return apiRequest<CancelPaymentResponse>('/payments/cancel', {
     method: 'POST',
+    headers: orderAccessHeaders(orderId),
     body: JSON.stringify({ orderId }),
   })
 }
