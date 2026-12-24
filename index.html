@@ -20,6 +20,10 @@
     />
     <meta property="og:site_name" content="Her Pretty Things" />
 
+    <!-- Hero photo is the largest above-the-fold image: fetch it early. -->
+    <link rel="preload" as="image" href="/images/homepage/home-hero-mobile.webp" media="(max-width: 650px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/homepage/home-hero-desktop.webp" media="(min-width: 651px)" fetchpriority="high" />
+
     <!-- Preconnect Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

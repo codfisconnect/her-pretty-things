@@ -1,3 +1,4 @@
+import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { homepageAssets } from "../../constants/homepageAssets";
@@ -11,6 +12,23 @@ function Hero({
   desktopSrc = homepageAssets.heroDesktop,
   mobileSrc = homepageAssets.heroMobile,
 }: HeroProps) {
+  // If the hero file ever fails (stale cache, CDN hiccup), fall back to
+  // another bundled photo instead of leaving a blank white hero.
+  const handleHeroError = (event: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = event.currentTarget;
+    const fallbacks = [
+      homepageAssets.heroDesktop,
+      homepageAssets.jewellery,
+      homepageAssets.kawaii,
+    ];
+    const next = fallbacks.find((src) => !img.src.endsWith(src));
+    if (next) {
+      // A <picture><source> would keep overriding img.src, so drop it.
+      img.closest("picture")?.querySelectorAll("source").forEach((s) => s.remove());
+      img.removeAttribute("srcset");
+      img.src = next;
+    }
+  };
   return (
     <section className="hero-section" aria-label="Featured Collection Hero">
       <div className="hero-container">
@@ -76,9 +94,12 @@ function Hero({
                   src={desktopSrc}
                   alt="Her Pretty Things curated gift box collection with sparkling jewellery and kawaii treasures"
                   className="hero-static-img"
+                  width={1024}
+                  height={576}
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
+                  onError={handleHeroError}
                 />
               </picture>
 

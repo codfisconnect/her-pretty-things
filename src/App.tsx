@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation, useParams, useSearchParams, Navigate } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 
 // Global Context Providers
@@ -98,6 +98,20 @@ function StoreLayout({ children }: { children: React.ReactNode }) {
   )
 }
 
+/* Old/shared links like /shop?category=beaded-jewellery used to 404.
+   Map them onto the real category routes. */
+function ShopRedirect() {
+  const [searchParams] = useSearchParams()
+  const { category: pathCategory } = useParams()
+  const raw = (pathCategory || searchParams.get('category') || '').toLowerCase()
+  const target =
+    raw.includes('kawaii') ? '/kawaii'
+    : raw.includes('scoop') ? '/scoops'
+    : raw.includes('byob') || raw.includes('box') ? '/byob'
+    : '/jewellery'
+  return <Navigate to={target} replace />
+}
+
 function App() {
   return (
     <BrowserRouter>
@@ -117,6 +131,8 @@ function App() {
                   <Route path="/jewellery" element={<Jewellery />} />
                   <Route path="/kawaii" element={<Kawaii />} />
                   <Route path="/byob" element={<Byob />} />
+                  <Route path="/shop" element={<ShopRedirect />} />
+                  <Route path="/shop/:category" element={<ShopRedirect />} />
 
                   {/* Pretty Play Game */}
                   <Route path="/play" element={<PrettyPlayPage />} />

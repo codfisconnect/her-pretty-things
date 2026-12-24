@@ -79,8 +79,19 @@ function CategoryCard({ category }: CategoryCardProps) {
               src={finalSrc}
               alt={`${category.name} collection`}
               className={`category-editorial-img ${isActive ? "active" : ""}`}
-              loading="lazy"
+              width={682}
+              height={1024}
+              loading="eager"
               decoding="async"
+              onError={(event) => {
+                const img = event.currentTarget;
+                const chain = [
+                  "/images/homepage/home-hero-mobile.webp",
+                  "/images/homepage/scoop-board-card.webp",
+                ];
+                const next = chain.find((src) => !img.src.endsWith(src));
+                if (next) img.src = next;
+              }}
             />
           );
         })}

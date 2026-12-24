@@ -129,6 +129,8 @@ function ProductDetails() {
                     <img
                       src={optimizeCloudinaryImage(image, 200)}
                       alt={`${product.name} ${index + 1}`}
+                      width={200}
+                      height={200}
                       loading="lazy"
                       decoding="async"
                     />
@@ -153,13 +155,39 @@ function ProductDetails() {
                 <img
                   src={optimizeCloudinaryImage(product.images[selectedImage], 900)}
                   alt={product.name}
+                  width={900}
+                  height={900}
+                  loading="eager"
+                  fetchPriority="high"
                   decoding="async"
+                  onError={(event) => {
+                    const img = event.currentTarget;
+                    const chain = [
+                      "/images/homepage/jewellery-card.webp",
+                      "/images/homepage/scoop-board-card.webp",
+                    ];
+                    const next = chain.find((src) => !img.src.endsWith(src));
+                    if (next) img.src = next;
+                  }}
                 />
               ) : product.image ? (
                 <img
                   src={optimizeCloudinaryImage(product.image, 900)}
                   alt={product.name}
+                  width={900}
+                  height={900}
+                  loading="eager"
+                  fetchPriority="high"
                   decoding="async"
+                  onError={(event) => {
+                    const img = event.currentTarget;
+                    const chain = [
+                      "/images/homepage/jewellery-card.webp",
+                      "/images/homepage/scoop-board-card.webp",
+                    ];
+                    const next = chain.find((src) => !img.src.endsWith(src));
+                    if (next) img.src = next;
+                  }}
                 />
               ) : (
                 <div>No image available</div>
