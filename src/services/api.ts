@@ -9,7 +9,8 @@ function resolveApiBaseUrl() {
     typeof window !== 'undefined' &&
     ['localhost', '127.0.0.1'].includes(window.location.hostname)
   ) {
-    return 'http://localhost:4000/api'
+    // Same hostname as the page so the session cookie is same-site in dev.
+    return `http://${window.location.hostname}:4000/api`
   }
 
   return DEFAULT_PRODUCTION_API_BASE_URL
