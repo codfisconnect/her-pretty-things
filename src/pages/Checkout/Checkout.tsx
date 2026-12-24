@@ -174,6 +174,32 @@ export const Checkout: React.FC = () => {
       try {
         const result = await verifyPincodeApi(pinToVerify, controller.signal)
 
+        // Auto-fill state + city from the pincode when they are still
+        // empty (600001 -> Tamil Nadu / Chennai). Values the customer
+        // already picked are kept; the consistency check below still
+        // warns if they disagree with the pincode. Fields stay editable.
+        if (result.state && (!currentState || !currentCity)) {
+          let autoCity = ''
+          if (!currentCity && result.district) {
+            const cities = await getCitiesForState(result.state).catch(() => [] as string[])
+            autoCity =
+              cities.find(
+                (city) => city.toLowerCase() === result.district.trim().toLowerCase(),
+              ) || result.district.trim()
+          }
+          setFormData((prev) => ({
+            ...prev,
+            state: prev.state || result.state,
+            city: prev.city || autoCity,
+          }))
+          setFieldErrors((prev) => {
+            const next = { ...prev }
+            if (!currentState) delete next.state
+            if (!currentCity && autoCity) delete next.city
+            return next
+          })
+        }
+
         // Consistency check if State / UT is already selected
         let consistency: ConsistencyCheckResult | null = null
         if (currentState) {
