@@ -384,3 +384,27 @@
     grid-template-columns: 102px minmax(0, 1fr);
   }
 }
+
+
+/* Discount badge stays inside the product image (was unstyled inline
+   text overflowing below the image on mobile). */
+.wishlist-image-link {
+  position: relative;
+  overflow: hidden;
+}
+.wishlist-discount-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  background: #db2777;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 6px;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px rgba(219, 39, 119, 0.25);
+  pointer-events: none;
+}

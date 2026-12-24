@@ -60,7 +60,7 @@ const Wishlist = () => {
                     className="wishlist-image"
                   />
                   {hasDiscount && (
-                    <span className="product-discount-badge">
+                    <span className="wishlist-discount-badge">
                       {discountPercent}% OFF
                     </span>
                   )}

@@ -163,7 +163,25 @@ const Profile: React.FC = () => {
     return [...sameCategory, ...featured, ...rest].slice(0, 6)
   }, [catalogue, purchasedItems])
 
-  const addresses = (user?.addresses || []) as Array<Record<string, any>>
+  // Saved addresses: profile addresses first, then shipping addresses from
+  // the customer's own orders (session-derived order list), de-duplicated.
+  const addresses = useMemo<Array<Record<string, any>>>(() => {
+    const seen = new Set<string>()
+    const result: Array<Record<string, any>> = []
+    const push = (address: Record<string, any> | null | undefined) => {
+      if (!address) return
+      const key = [address.addressLine1, address.city, address.pincode]
+        .filter(Boolean)
+        .join('|')
+        .toLowerCase()
+      if (!key || seen.has(key)) return
+      seen.add(key)
+      result.push(address)
+    }
+    for (const address of (user?.addresses || []) as Array<Record<string, any>>) push(address)
+    for (const order of orders) push(order.address as unknown as Record<string, any>)
+    return result
+  }, [user?.addresses, orders])
 
   if (!isAuthenticated || !user) {
     return (
@@ -355,13 +373,23 @@ const Profile: React.FC = () => {
       </section>
 
       {/* Purchased products + buy again */}
-      {purchasedItems.length > 0 && (
-        <section className="profile-section" aria-label="Purchased products">
+      <section className="profile-section" aria-label="Purchased products">
           <div className="profile-section-head">
             <h2>
               <RotateCcw size={17} /> Purchased Products
             </h2>
           </div>
+          {dashboardLoading ? (
+            <p className="profile-muted">Loading your purchased products…</p>
+          ) : purchasedItems.length === 0 ? (
+            <p className="profile-muted">
+              No purchased products yet. Products you buy will appear here for
+              easy buy-again.{' '}
+              <Link to="/jewellery" className="auth-link">
+                Start shopping
+              </Link>
+            </p>
+          ) : (
           <div className="profile-product-grid">
             {purchasedItems.slice(0, 8).map((item) => (
               <div className="profile-product-card" key={item.key}>
@@ -397,8 +425,8 @@ const Profile: React.FC = () => {
               </div>
             ))}
           </div>
-        </section>
-      )}
+          )}
+      </section>
 
       {/* Similar products */}
       {similarProducts.length > 0 && (
@@ -435,13 +463,20 @@ const Profile: React.FC = () => {
       )}
 
       {/* Saved addresses */}
-      {addresses.length > 0 && (
-        <section className="profile-section" aria-label="Saved addresses">
+      <section className="profile-section" aria-label="Saved addresses">
           <div className="profile-section-head">
             <h2>
               <MapPin size={17} /> Saved Addresses
             </h2>
           </div>
+          {dashboardLoading ? (
+            <p className="profile-muted">Loading your addresses…</p>
+          ) : addresses.length === 0 ? (
+            <p className="profile-muted">
+              No saved addresses yet. Your delivery address will be saved here
+              after your first order.
+            </p>
+          ) : (
           <div className="profile-address-list">
             {addresses.slice(0, 4).map((address, index) => (
               <div className="profile-address-card" key={address.id || index}>
@@ -455,8 +490,8 @@ const Profile: React.FC = () => {
               </div>
             ))}
           </div>
-        </section>
-      )}
+          )}
+      </section>
 
       {/* Edit Details Form */}
       <div className="profile-edit-section">
