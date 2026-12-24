@@ -59,7 +59,20 @@ export const SeasonalCharacterGreeting: React.FC = () => {
     }
   }, [])
 
-  if (location.pathname === '/byob' || !greeting || !visible || closed) return null
+  // Never cover the footer: hide while it is on screen.
+  const [footerVisible, setFooterVisible] = useState(false)
+  useEffect(() => {
+    const footer = document.querySelector('.site-footer')
+    if (!footer || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    )
+    observer.observe(footer)
+    return () => observer.disconnect()
+  }, [location.pathname])
+
+  if (location.pathname === '/byob' || !greeting || !visible || closed || footerVisible) return null
 
   const handleClose = () => {
     setVisible(false)

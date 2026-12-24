@@ -6256,3 +6256,69 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .admin-skeleton-card { animation: none; }
 }
+
+/* === Live-image follow-up (24 Dec 2026) ===
+   Hero: pin the photo to the frame so it can never collapse to a blank
+   box, and keep a visible pink gradient behind it while it loads. */
+.hero-visual-frame {
+  background: linear-gradient(160deg, #fdf2f8 0%, #fbcfe8 60%, #f9a8d4 100%);
+}
+.hero-picture {
+  position: absolute;
+  inset: 0;
+}
+.hero-static-img {
+  position: absolute;
+  inset: 0;
+}
+
+/* Footer: decorative layers (seasonal particles are fixed, z-index 5)
+   must never sit over footer text. Footer paints above them, its own
+   pink glow is softened, and content is explicitly layered on top. */
+.site-footer {
+  z-index: 6;
+  background:
+    radial-gradient(circle at 92% -10%, rgba(232, 141, 160, 0.07), transparent 26%),
+    #2b2426;
+}
+.footer-main,
+.footer-bottom-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header login label: show from 430px up where there is room; below
+   that the icon + menu/footer links carry it without crowding. */
+@media (min-width: 430px) and (max-width: 650px) {
+  .nav-login-label { display: inline; }
+}
+
+/* Product gallery on mobile: main photo full width first, thumbnails
+   in a row below it (was: 58px thumbnail column + narrow main image
+   with large white space under the thumbnails). */
+@media (max-width: 650px) {
+  .product-details-image-layout {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .product-details-main-image {
+    order: 1;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4 / 5;
+    max-height: none;
+    background: linear-gradient(160deg, #fdf2f8 0%, #fce7f3 100%);
+  }
+  .product-details-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .product-details-thumbnails {
+    order: 2;
+    flex-direction: row;
+    width: auto;
+    gap: 8px;
+  }
+}

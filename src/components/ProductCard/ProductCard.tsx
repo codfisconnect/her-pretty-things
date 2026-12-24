@@ -88,6 +88,8 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, imageOverride }) => 
               src={displayImage}
               alt={product.name}
               className="product-image"
+              width={500}
+              height={625}
               loading="lazy"
               decoding="async"
             />
