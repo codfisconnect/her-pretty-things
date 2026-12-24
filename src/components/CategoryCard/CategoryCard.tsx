@@ -86,8 +86,8 @@ function CategoryCard({ category }: CategoryCardProps) {
               onError={(event) => {
                 const img = event.currentTarget;
                 const chain = [
-                  "/images/homepage/home-hero-mobile.webp",
-                  "/images/homepage/scoop-board-card.webp",
+                  "/images/homepage/home-hero-mobile-v2.jpg",
+                  "/images/homepage/scoop-board-card-v2.jpg",
                 ];
                 const next = chain.find((src) => !img.src.endsWith(src));
                 if (next) img.src = next;

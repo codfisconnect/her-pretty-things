@@ -88,7 +88,7 @@ function Hero({
                 <source
                   media="(max-width: 650px)"
                   srcSet={mobileSrc}
-                  type="image/webp"
+                  type="image/jpeg"
                 />
                 <img
                   src={desktopSrc}
