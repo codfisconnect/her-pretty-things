@@ -146,6 +146,20 @@ export const Navbar: React.FC = () => {
               {item.label}
             </NavLink>
           ))}
+          <NavLink
+            to={isAuthenticated ? '/profile' : '/login'}
+            onClick={() => setIsMenuOpen(false)}
+            className="nav-account-link"
+          >
+            {isAuthenticated ? 'My Account' : 'Customer Login'}
+          </NavLink>
+          <NavLink
+            to="/admin/login"
+            onClick={() => setIsMenuOpen(false)}
+            className="nav-account-link"
+          >
+            Admin Login
+          </NavLink>
         </nav>
 
         {/* Action Icons */}
@@ -195,11 +209,14 @@ export const Navbar: React.FC = () => {
 
           {/* Account Icon */}
           <Link
-            className="icon-button"
+            className="icon-button nav-login-button"
             to={isAuthenticated ? '/profile' : '/login'}
-            aria-label={isAuthenticated ? 'My Profile' : 'Sign In'}
+            aria-label={isAuthenticated ? 'My Account' : 'Customer Login'}
           >
             <User size={19} strokeWidth={1.8} />
+            <span className="nav-login-label">
+              {isAuthenticated ? 'My Account' : 'Login'}
+            </span>
           </Link>
 
           {/* Mobile Menu Toggle */}

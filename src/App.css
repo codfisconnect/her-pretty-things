@@ -6179,3 +6179,19 @@ body {
     font-size: 9.8px;
   }
 }
+
+/* Visible account login in navbar */
+.nav-login-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  padding-left: 10px;
+  padding-right: 10px;
+  text-decoration: none;
+}
+.nav-login-label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 650px) {
+  .nav-login-label { display: none; }
+  .nav-login-button { padding-left: 7px; padding-right: 7px; }
+}

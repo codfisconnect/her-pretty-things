@@ -5,6 +5,7 @@ import {
   verifyPayment,
 } from '../../services/paymentService'
 import { getOrder, type OrderResponse } from '../../services/orderService'
+import { loadRazorpayCheckout } from '../../utils/razorpay'
 
 
 
@@ -43,8 +44,9 @@ function Payment() {
       navigate(`/payment/success/${order.id}`)
       return
     }
-    if (typeof window.Razorpay !== 'function') {
-      setMessage('Razorpay Checkout could not load. Check your connection and refresh the page.')
+    const razorpayReady = await loadRazorpayCheckout()
+    if (!razorpayReady || typeof window.Razorpay !== 'function') {
+      setMessage('Razorpay Checkout could not load. Check your connection and try again.')
       return
     }
 
@@ -53,6 +55,20 @@ function Payment() {
       setMessage('Preparing secure payment...')
 
       const result = await createPayment(orderId)
+
+      if (result.isMock) {
+        const verification = await verifyPayment({
+          orderId: order.id,
+          razorpayOrderId: result.razorpayOrderId,
+          razorpayPaymentId: 'pay_mock_' + Date.now(),
+          razorpaySignature: 'mock_sig',
+        })
+        if (verification.paymentStatus === 'PAID') {
+          navigate(`/payment/success/${order.id}`)
+          return
+        }
+        throw new Error('Payment was not confirmed by the server.')
+      }
 
       const razorpay = new window.Razorpay({
         key: result.keyId,

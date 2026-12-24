@@ -16,6 +16,7 @@ import { useCart } from '../../context/CartContext'
 import { useAuth } from '../../context/AuthContext'
 import { createOrder, type ShippingDetails } from '../../services/orderService'
 import { createPayment, verifyPayment } from '../../services/paymentService'
+import { loadRazorpayCheckout } from '../../utils/razorpay'
 import { validateRewardCodeApi } from '../../services/gameService'
 import { verifyPincodeApi, type PincodeLookupResponse } from '../../services/pincodeService'
 import {
@@ -465,16 +466,26 @@ export const Checkout: React.FC = () => {
     try {
       const paymentData = await createPayment(orderId)
 
-      // Fallback if testing without active keys or in offline mock
-      if (!window.Razorpay || !paymentData.keyId || paymentData.keyId.startsWith('mock_')) {
+      // Local-development mock flow only: the backend returns isMock=true
+      // solely when ALLOW_MOCK_PAYMENTS=true outside production. In
+      // production a missing Razorpay script/key is an error, never a
+      // free "paid" order.
+      if (paymentData.isMock) {
         await verifyPayment({
           orderId,
-          razorpayOrderId: paymentData.razorpayOrderId || 'mock_rzp_order',
-          razorpayPaymentId: 'mock_pay_' + Date.now(),
+          razorpayOrderId: paymentData.razorpayOrderId,
+          razorpayPaymentId: 'pay_mock_' + Date.now(),
           razorpaySignature: 'mock_sig',
         })
         await clearCart()
         navigate(`/payment/success/${orderId}`)
+        return
+      }
+
+      const razorpayReady = await loadRazorpayCheckout()
+      if (!razorpayReady || !window.Razorpay) {
+        setPaymentPending(true)
+        setOrderError('Payment could not load. Check your connection and retry payment.')
         return
       }
 

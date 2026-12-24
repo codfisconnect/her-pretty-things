@@ -35,6 +35,8 @@ import FAQ from './pages/FAQ/FAQ'
 // Customer Account Pages
 import Login from './pages/Login/Login'
 import Register from './pages/Register/Register'
+import ForgotPassword from './pages/ForgotPassword/ForgotPassword'
+import ResetPassword from './pages/ResetPassword/ResetPassword'
 import Profile from './pages/Profile/Profile'
 import Orders from './pages/Orders/Orders'
 import CustomerOrderDetails from './pages/OrderDetails/CustomerOrderDetails'
@@ -108,6 +110,8 @@ function App() {
                 {/* Customer Account */}
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/reset-password" element={<ResetPassword />} />
                 <Route path="/profile" element={<Profile />} />
                 <Route path="/orders" element={<Orders />} />
                 <Route path="/orders/:orderId" element={<CustomerOrderDetails />} />

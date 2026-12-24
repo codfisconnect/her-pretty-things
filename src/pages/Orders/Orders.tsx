@@ -18,7 +18,7 @@ const Orders: React.FC = () => {
       }
       try {
         setLoading(true)
-        const userOrders = await listUserOrders(user.id)
+        const userOrders = await listUserOrders()
         setOrders(userOrders)
       } catch (err) {
         console.error('Failed to load user orders:', err)

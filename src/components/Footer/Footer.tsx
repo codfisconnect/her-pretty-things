@@ -79,6 +79,16 @@ export const Footer: React.FC = () => {
             <Link to="/play">Pretty Play</Link>
           </div>
 
+          {/* Account Column */}
+          <div className="footer-column">
+            <h3>Account</h3>
+            <Link to="/login">Customer Login</Link>
+            <Link to="/register">Create Account</Link>
+            <Link to="/profile">My Dashboard</Link>
+            <Link to="/orders">My Orders</Link>
+            <Link to="/admin/login">Admin Login</Link>
+          </div>
+
           {/* Help Column */}
           <div className="footer-column">
             <h3>Help</h3>

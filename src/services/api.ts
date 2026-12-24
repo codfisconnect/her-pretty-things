@@ -15,7 +15,7 @@ function resolveApiBaseUrl() {
   return DEFAULT_PRODUCTION_API_BASE_URL
 }
 
-const API_BASE_URL = resolveApiBaseUrl()
+export const API_BASE_URL = resolveApiBaseUrl()
 const API_TIMEOUT_MS = 15000
 
 export class ApiError extends Error {

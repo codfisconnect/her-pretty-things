@@ -156,3 +156,39 @@
 .auth-link:hover {
   color: #be185d;
 }
+
+
+/* Customer/Admin login switch + forgot password */
+.auth-login-switch {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.auth-login-switch-active,
+.auth-login-switch-link {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #f2c9d8;
+}
+.auth-login-switch-active { background: #db2777; color: #ffffff; border-color: #db2777; }
+.auth-login-switch-link { color: #9d174d; background: #fdf2f8; }
+.label-with-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.auth-forgot-link { font-size: 0.82rem; }
+.auth-success-banner {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
