@@ -7,6 +7,7 @@ import { validateAndNormalizeShipping } from '../utils/addressValidation.js'
 import { lookupPincode } from './pincodeService.js'
 import { checkAddressConsistency } from '../utils/indiaLocations.js'
 import { calculateCartShipping } from './cartService.js'
+import { createOrderAccessToken } from '../middleware/customerAuth.js'
 
 export interface ShippingInput {
   fullName: string
@@ -367,7 +368,9 @@ export async function createOrder(input: CreateOrderInput) {
   })
 
   // Owner and customer notifications are sent only after successful payment.
-  return createdOrder
+  // The access token lets the creating browser (guest or customer) read the
+  // order and retry payment without exposing it to anyone who knows the id.
+  return { ...createdOrder, orderAccessToken: createOrderAccessToken(createdOrder.id) }
 }
 
 export async function getOrder(orderId: string) {

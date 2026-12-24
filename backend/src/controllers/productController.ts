@@ -12,6 +12,10 @@ export async function getProducts(request: Request, response: Response) {
     search,
   })
 
+  response.setHeader(
+    'Cache-Control',
+    'public, max-age=30, s-maxage=60, stale-while-revalidate=120',
+  )
   response.json({
     success: true,
     data: products,
@@ -22,6 +26,10 @@ export async function getProductById(request: Request, response: Response) {
   const id = String(request.params.id)
   const product = await fetchProductById(id)
 
+  response.setHeader(
+    'Cache-Control',
+    'public, max-age=30, s-maxage=60, stale-while-revalidate=120',
+  )
   response.json({
     success: true,
     data: product,
