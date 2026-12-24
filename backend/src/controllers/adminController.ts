@@ -1,3 +1,4 @@
+import crypto from 'node:crypto'
 import {
   createProduct,
   updateProduct,
@@ -31,17 +32,35 @@ export function adminLogin(request: Request, response: Response) {
   const record = body as Record<string, unknown>
   const email = readString(record.email, 'email')
   const password = readString(record.password, 'password')
-  const configuredEmail = (process.env.ADMIN_EMAIL || 'admin@example.com').trim().replace(/^["']|["']$/g, '')
-  const configuredPassword = (process.env.ADMIN_PASSWORD || 'admin123').trim().replace(/^["']|["']$/g, '')
+  const configuredEmail = (process.env.ADMIN_EMAIL || '').trim().replace(/^["']|["']$/g, '')
+  const configuredPassword = (process.env.ADMIN_PASSWORD || '').trim().replace(/^["']|["']$/g, '')
 
-  const emailMatches = email.trim().toLowerCase() === configuredEmail.toLowerCase()
-  const passwordMatches = password === configuredPassword
+  // No default admin credentials in production: if ADMIN_EMAIL /
+  // ADMIN_PASSWORD are not set on the server, admin login is disabled
+  // rather than falling back to a publicly known password.
+  if (!configuredEmail || !configuredPassword) {
+    if (process.env.NODE_ENV === 'production') {
+      throw new HttpError(
+        503,
+        'Admin login is not configured. Please contact the store owner.',
+      )
+    }
+  }
+  const expectedEmail = configuredEmail || 'admin@example.com'
+  const expectedPassword = configuredPassword || 'admin123'
+
+  const emailMatches = email.trim().toLowerCase() === expectedEmail.toLowerCase()
+  const passwordBuffer = Buffer.from(password)
+  const expectedBuffer = Buffer.from(expectedPassword)
+  const passwordMatches =
+    passwordBuffer.length === expectedBuffer.length &&
+    crypto.timingSafeEqual(passwordBuffer, expectedBuffer)
 
   if (!emailMatches || !passwordMatches) {
     throw new HttpError(401, 'Invalid admin credentials.')
   }
   createAdminSession(response, request)
-  response.json({ success: true, data: { email: configuredEmail } })
+  response.json({ success: true, data: { email: expectedEmail } })
 }
 
 export function adminLogout(request: Request, response: Response) {

@@ -751,7 +751,9 @@ export function getDatabase(): any {
 }
 
 export async function isDatabaseConnected(): Promise<boolean> {
-  if (useDevFallback) return false
+  // Dev-store mode is a functioning local database; report healthy so
+  // local/preview health checks are meaningful. Production never uses it.
+  if (useDevFallback) return process.env.NODE_ENV !== 'production'
   if (!realPrisma) return false
   try {
     await realPrisma.$queryRaw`SELECT 1`
