@@ -110,7 +110,12 @@ const Profile: React.FC = () => {
   const purchasedItems = useMemo<PurchasedItem[]>(() => {
     const byKey = new Map<string, PurchasedItem>()
     for (const order of orders) {
-      if (order.orderStatus?.toUpperCase() === 'CANCELLED') continue
+      // Purchased = actually paid for (or delivered), not pending/cancelled.
+      if (
+        order.paymentStatus?.toUpperCase() !== 'PAID' &&
+        order.orderStatus?.toUpperCase() !== 'DELIVERED'
+      )
+        continue
       for (const item of order.items || []) {
         const catalogueProduct =
           (item.productId ? productById.get(item.productId) : undefined) ||
