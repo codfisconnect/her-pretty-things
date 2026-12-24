@@ -79,9 +79,6 @@ function Hero({
                   loading="eager"
                   decoding="async"
                   fetchPriority="high"
-                  onError={(e) => {
-                    e.currentTarget.style.visibility = "hidden";
-                  }}
                 />
               </picture>
 

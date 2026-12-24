@@ -1,4 +1,5 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { optimizeCloudinaryImage } from '../../utils/cloudinary'
 import { useEffect, useState } from "react";
 import { Heart, ShoppingBag, ArrowRight, ShieldCheck, Truck, RefreshCw } from "lucide-react";
 import { useCart } from "../../context/CartContext";
@@ -126,8 +127,10 @@ function ProductDetails() {
                     onClick={() => setSelectedImage(index)}
                   >
                     <img
-                      src={image}
+                      src={optimizeCloudinaryImage(image, 200)}
                       alt={`${product.name} ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </button>
                 ))
@@ -148,13 +151,15 @@ function ProductDetails() {
             <div className="product-details-main-image" style={{ position: "relative" }}>
               {product.images && product.images[selectedImage] ? (
                 <img
-                  src={product.images[selectedImage]}
+                  src={optimizeCloudinaryImage(product.images[selectedImage], 900)}
                   alt={product.name}
+                  decoding="async"
                 />
               ) : product.image ? (
                 <img
-                  src={product.image}
+                  src={optimizeCloudinaryImage(product.image, 900)}
                   alt={product.name}
+                  decoding="async"
                 />
               ) : (
                 <div>No image available</div>

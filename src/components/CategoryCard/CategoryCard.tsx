@@ -81,9 +81,6 @@ function CategoryCard({ category }: CategoryCardProps) {
               className={`category-editorial-img ${isActive ? "active" : ""}`}
               loading="lazy"
               decoding="async"
-              onError={(e) => {
-                e.currentTarget.style.visibility = "hidden";
-              }}
             />
           );
         })}

@@ -6,7 +6,7 @@ import { useWishlist } from '../../context/WishlistContext'
 import { useAuth } from '../../context/AuthContext'
 import type { Product } from '../../types/product'
 import { getProducts } from '../../services/productService'
-import Logo from '../../../public/images/Logo/HPTlog.webp'
+import Logo from '../../../public/images/Logo/HPTlog-small.webp'
 
 const navigation = [
   { label: 'Home', to: '/' },

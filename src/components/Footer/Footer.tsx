@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, Camera } from 'lucide-react'
-import Logo from '../../../public/images/Logo/HPTlog.webp'
+import Logo from '../../../public/images/Logo/HPTlog-small.webp'
 import { fetchBusinessInfoApi, type BusinessInfo } from '../../services/businessService'
 
 export const Footer: React.FC = () => {
