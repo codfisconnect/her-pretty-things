@@ -6322,3 +6322,17 @@ body {
     gap: 8px;
   }
 }
+
+/* Mobile hero photo must stay clearly visible (iPhone check 24 Dec 2026:
+   white wash made hero read blank). Keep only a light bottom fade. */
+@media (max-width: 650px) {
+  .hero-grid::after {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 250, 248, 0.04) 0%,
+      rgba(255, 250, 248, 0.02) 45%,
+      rgba(255, 250, 248, 0.38) 78%,
+      rgba(255, 250, 248, 0.72) 100%
+    );
+  }
+}
